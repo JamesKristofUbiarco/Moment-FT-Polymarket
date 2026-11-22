@@ -7,6 +7,13 @@ from .download import atomic_json
 
 
 def audit(root):
+    """Reúne informes de los experimentos para contar grupos solicitados, lecturas terminadas y bytes de red. Distingue las mediciones desconocidas y descarta copias de informes al sumar lecturas nuevas. Guarda el resultado para revisión.
+
+    Argumentos, en el orden de la firma:
+        root: Carpeta raíz de los archivos que administra esta operación.
+
+    Devuelve: Diccionario con los totales y detalles de lecturas y transferencias.
+    """
     root = Path(root)
     completed = Counter()
     requested = Counter()

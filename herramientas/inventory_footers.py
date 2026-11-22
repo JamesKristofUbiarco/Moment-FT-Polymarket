@@ -9,12 +9,27 @@ from polymarket_mvp.features import COLUMNS
 from polymarket_mvp.download import inventory,atomic_json
 root=Path('runs/mvp');dest=root/'metadata_inventory';dest.mkdir(exist_ok=True);started=time.perf_counter()
 def one(entry):
+    """Abre el final de un original remoto donde Parquet guarda sus conteos y descripción. Anota las filas y fechas extremas de cada grupo y mide bytes solicitados.
+
+    Argumentos, en el orden de la firma:
+        entry: Ficha del original con su ruta, tamaño, huella y posición en el inventario.
+
+    Devuelve: Ficha del original con conteos, descripción de columnas y mediciones de lectura.
+    """
     day=entry['path'].split('date=')[1][:10];summary=dest/(day+'.json')
     if summary.exists():return json.loads(summary.read_text())
     fetched=[];t=time.perf_counter()
     with HfFileSystem().open(f'datasets/{REPOSITORY}@{REVISION}/'+entry['path'],'rb',block_size=65536,cache_type='none') as f:
         original=f._fetch_range
         def fetch(a,b):
+            """Mide cada petición de un tramo del archivo, anota cuántos bytes llegaron y devuelve esos bytes al lector.
+
+            Argumentos, en el orden de la firma:
+                a: Primer byte del intervalo solicitado.
+                b: Límite final del intervalo solicitado.
+
+            Devuelve: Bytes recibidos para el intervalo solicitado.
+            """
             t=time.perf_counter();data=original(a,b);fetched.append(dict(start=a,end=b,bytes=len(data),seconds=time.perf_counter()-t));return data
         f._fetch_range=fetch;f.cache.fetcher=fetch;p=pq.ParquetFile(f)
         indices={p.schema.column(i).path:i for i in range(len(p.schema))};rg=[];compressed={c:0 for c in COLUMNS}

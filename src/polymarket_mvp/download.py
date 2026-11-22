@@ -12,6 +12,14 @@ from . import REVISION, REPOSITORY
 
 
 def atomic_json(path, value):
+    """Escribe un reporte de texto en un archivo provisional, sincroniza su contenido, cambia su nombre al definitivo y sincroniza la carpeta. La sustitución evita que otro lector encuentre un reporte a medio escribir.
+
+    Argumentos, en el orden de la firma:
+        path: Ruta del archivo que se va a leer o escribir.
+        value: Dato que se guardará como texto JSON.
+
+    Devuelve: None. El resultado queda guardado o se aplica como efecto de la operación.
+    """
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix('.tmp')
@@ -28,6 +36,13 @@ def atomic_json(path, value):
 
 
 def inventory(root):
+    """Lee la lista guardada de los originales o la solicita al sitio que publica el conjunto de datos. Ordena los archivos, les asigna números y comprueba la versión, el número de archivos y el total de bytes.
+
+    Argumentos, en el orden de la firma:
+        root: Carpeta raíz de los archivos que administra esta operación.
+
+    Devuelve: Diccionario con la revisión y la lista comprobada de originales.
+    """
     path = Path(root) / 'inventory.json'
     if path.exists():
         data = json.loads(path.read_text())
@@ -69,6 +84,15 @@ def inventory(root):
 
 
 def download(entry, root, deadline=None):
+    """Reutiliza una descarga con el tamaño y comprobante esperados. Para originales grandes elige la descarga por trozos; para los demás lleva una sola descarga provisional.
+
+    Argumentos, en el orden de la firma:
+        entry: Ficha del original con su ruta, tamaño, huella y posición en el inventario.
+        root: Carpeta raíz de los archivos que administra esta operación.
+        deadline: Hora límite en segundos desde el inicio de 1970, o None para trabajar sin plazo.
+
+    Devuelve: Pareja (ruta local confirmada, reporte de descarga).
+    """
     root = Path(root)
     root.mkdir(parents=True, exist_ok=True)
     dest = root / (entry['path'].split('date=')[1][:10] + '.parquet')
@@ -161,6 +185,16 @@ def download(entry, root, deadline=None):
 
 
 def parallel_download(entry, root, workers=4, deadline=None):
+    """Divide la parte pendiente en intervalos para descargarlos a la vez. Reúne el prefijo existente y los trozos en orden, comprueba el tamaño y la huella del conjunto, y solo entonces elimina los fragmentos.
+
+    Argumentos, en el orden de la firma:
+        entry: Ficha del original con su ruta, tamaño, huella y posición en el inventario.
+        root: Carpeta raíz de los archivos que administra esta operación.
+        workers: Número máximo de trabajos simultáneos.
+        deadline: Hora límite en segundos desde el inicio de 1970, o None para trabajar sin plazo.
+
+    Devuelve: Pareja (ruta local confirmada, reporte de descarga).
+    """
     from concurrent.futures import ThreadPoolExecutor
     from threading import Lock
 
@@ -176,6 +210,13 @@ def parallel_download(entry, root, workers=4, deadline=None):
     started = time.perf_counter()
 
     def fetch(i):
+        """Descarga un intervalo y guarda sus avances en un archivo propio. Si una conexión se corta puede pedir solo la parte que aún falta. Respeta el plazo entre intentos.
+
+        Argumentos, en el orden de la firma:
+            i: Número del fragmento de descarga, empezando por cero.
+
+        Devuelve: Ruta del fragmento local completo.
+        """
         first = prefix_size + i * chunk
         last = min(size, prefix_size + (i + 1) * chunk) - 1
         part = dest.with_suffix(f'.range{i}')

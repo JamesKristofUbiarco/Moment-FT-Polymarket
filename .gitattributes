@@ -1,0 +1,2 @@
+# Compare notebooks by cell and remove transient results on git add.
+*.ipynb text eol=lf filter=nbstripout diff=jupyternotebook merge=jupyternotebook

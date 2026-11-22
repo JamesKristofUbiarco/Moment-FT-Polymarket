@@ -8,6 +8,14 @@ from .download import atomic_json
 
 
 def build_catalog(partition_roots, output):
+    """Reúne la información de qué activo pertenece a qué condición. Un activo es una pieza negociable como YES o NO. La condición es la pregunta o resultado al que se refiere.
+
+    Argumentos, en el orden de la firma:
+        partition_roots: Carpetas de las particiones con relaciones confirmadas.
+        output: Carpeta donde se guardan los resultados de esta operación.
+
+    Devuelve: Diccionario de conteos de activos, condiciones, relaciones y contradicciones.
+    """
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     paths = []

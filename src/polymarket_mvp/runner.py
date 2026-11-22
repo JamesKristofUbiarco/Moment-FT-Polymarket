@@ -10,6 +10,13 @@ from .engine import process, consolidate
 
 
 def main():
+    """Interpreta las opciones de terminal, elige un día del inventario y hace la lectura y consolidación de ese original. Si hay una salida comprobada la reutiliza. Guarda un resumen o un fallo para poder revisar la prueba.
+
+    Argumentos, en el orden de la firma:
+        Ninguno.
+
+    Devuelve: None. El resultado queda guardado o se aplica como efecto de la operación.
+    """
     p = argparse.ArgumentParser()
     p.add_argument('--root', default='runs/mvp')
     p.add_argument('--date', required=True)

@@ -12,6 +12,13 @@ from polymarket_mvp.windows import build_census, pack_windows, select_training
 
 
 def main(root):
+    """Prueba el recorrido con un original entero y cortes de fechas dentro de ese día. Descarga, comprueba su huella y genera series, ventanas y las tres entradas de entrenamiento, validación y prueba.
+
+    Argumentos, en el orden de la firma:
+        root: Carpeta raíz de los archivos que administra esta operación.
+
+    Devuelve: None. El resultado queda guardado o se aplica como efecto de la operación.
+    """
     import torch
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is required for the measured preflight")

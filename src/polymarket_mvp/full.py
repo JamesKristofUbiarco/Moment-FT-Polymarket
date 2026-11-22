@@ -16,6 +16,13 @@ from .model import train, evaluate, verify_adapter
 
 
 def verify_full(root):
+    """Compara la lista de originales con las carpetas verificadas. Usa los registros de avance para reconciliar filas y grupos antes de declarar cobertura completa.
+
+    Argumentos, en el orden de la firma:
+        root: Carpeta raíz de los archivos que administra esta operación.
+
+    Devuelve: Diccionario con la cobertura reconciliada y su estado de completitud.
+    """
     root = Path(root)
     inv = inventory(root)
     coverage = []
@@ -79,7 +86,28 @@ def verify_full(root):
 
 
 class Mission:
+    """Historial de etapas, intentos y presupuesto de una ejecución.
+
+    Argumentos al crear la instancia, en orden:
+        root: Carpeta raíz de los archivos que administra esta operación.
+        plan: Proyección de recursos y tiempos que gobierna la ejecución.
+        hours: Presupuesto inicial de la misión, expresado en horas.
+        extra_hours: Ampliación autorizada en horas para una misión existente.
+
+    Instancia: Conserva data, el historial, y deadline, el límite del intento en curso.
+    """
     def __init__(self, root, plan, hours, extra_hours):
+        """Abre o crea el historial de intentos, separa el tiempo consumido de las pausas registrables y calcula hasta cuándo puede trabajar el nuevo intento.
+
+        Argumentos, en el orden de la firma:
+            self: Instancia sobre la que se realiza la operación. Python la pasa automáticamente.
+            root: Carpeta raíz de los archivos que administra esta operación.
+            plan: Proyección de recursos y tiempos que gobierna la ejecución.
+            hours: Presupuesto inicial de la misión, expresado en horas.
+            extra_hours: Ampliación autorizada en horas para una misión existente.
+
+        Devuelve: None. Deja preparada la instancia.
+        """
         self.root = root
         self.path = root / "mission.json"
         now = time.time()
@@ -127,12 +155,27 @@ class Mission:
         self.save()
 
     def save(self):
+        """Guarda el historial con la hora más reciente en que el proceso mostró actividad.
+
+        Argumentos, en el orden de la firma:
+            self: Instancia sobre la que se realiza la operación. Python la pasa automáticamente.
+
+        Devuelve: None. El resultado queda guardado o se aplica como efecto de la operación.
+        """
         self.attempt["heartbeat_utc"] = time.time()
         self.data["paused_seconds"] = self.pause_seconds
         atomic_json(self.path, self.data)
 
     @contextmanager
     def stage(self, name):
+        """Registra el inicio y el fin de una etapa. Si queda incompleta, conserva su estado para que el resultado final no se confunda con uno terminado.
+
+        Argumentos, en el orden de la firma:
+            self: Instancia sobre la que se realiza la operación. Python la pasa automáticamente.
+            name: Nombre que identifica la etapa.
+
+        Devuelve: Un bloque de uso con with. La operación cede el control sin entregar un valor.
+        """
         if time.time() >= self.deadline:
             raise TimeoutError(f"Execution budget exhausted before {name}")
         stage = dict(name=name, started_utc=time.time())
@@ -156,10 +199,25 @@ class Mission:
             self.save()
 
     def heartbeat(self):
+        """Actualiza la señal periódica de actividad mientras se procesan los originales.
+
+        Argumentos, en el orden de la firma:
+            self: Instancia sobre la que se realiza la operación. Python la pasa automáticamente.
+
+        Devuelve: None. El resultado queda guardado o se aplica como efecto de la operación.
+        """
         self.save()
 
 
 def check_inventory(root, entries):
+    """Comprueba que la lista con conteos internos corresponde a los mismos originales, revisión y tamaños que el inventario de descarga.
+
+    Argumentos, en el orden de la firma:
+        root: Carpeta raíz de los archivos que administra esta operación.
+        entries: Lista de fichas de los originales que deben procesarse.
+
+    Devuelve: None. El resultado queda guardado o se aplica como efecto de la operación.
+    """
     meta = json.loads((root / "inventory_enriched.json").read_text())
     from . import REVISION
 
@@ -175,6 +233,18 @@ def check_inventory(root, entries):
 
 
 def evaluate_split(root, split, model, mission, reserve_bytes, calibration=None):
+    """Prepara las ventanas de un periodo, calcula errores, verifica las salidas guardadas y libera su paquete temporal cuando puede reutilizar los resultados comprobados.
+
+    Argumentos, en el orden de la firma:
+        root: Carpeta raíz de los archivos que administra esta operación.
+        split: Conjunto de fechas que se prepara o evalúa.
+        model: Modelo utilizado para predecir o guardar su estado.
+        mission: Registro de la misión y del tiempo disponible.
+        reserve_bytes: Bytes que se deben dejar libres en el disco.
+        calibration: Umbral de error ya calculado, o None para calcularlo con este conjunto.
+
+    Devuelve: Diccionario de métricas verificadas para el conjunto solicitado.
+    """
     from .storage import digest
 
     output = root / "full_evaluation" / split
@@ -232,6 +302,16 @@ def evaluate_split(root, split, model, mission, reserve_bytes, calibration=None)
 
 
 def execute(root, projection_path, budget_hours=120, extra_hours=0):
+    """Comprueba el presupuesto, la tarjeta gráfica y las entradas. Impide que dos corridas escriban en la misma carpeta y deja un estado de fallo si una etapa no termina.
+
+    Argumentos, en el orden de la firma:
+        root: Carpeta raíz de los archivos que administra esta operación.
+        projection_path: Ruta del reporte de estimación de tiempo y espacio.
+        budget_hours: Horas autorizadas para el recorrido.
+        extra_hours: Ampliación autorizada en horas para una misión existente.
+
+    Devuelve: Resultado integral guardado o producido por la ejecución.
+    """
     import math
     from . import REVISION
 
@@ -294,6 +374,16 @@ def execute(root, projection_path, budget_hours=120, extra_hours=0):
 
 
 def run_full(root, entries, plan, mission):
+    """Llama por orden al procesamiento, cobertura, catálogo, censo, selección, entrenamiento y evaluación. Publica el informe integral solo al completar el recorrido.
+
+    Argumentos, en el orden de la firma:
+        root: Carpeta raíz de los archivos que administra esta operación.
+        entries: Lista de fichas de los originales que deben procesarse.
+        plan: Proyección de recursos y tiempos que gobierna la ejecución.
+        mission: Registro de la misión y del tiempo disponible.
+
+    Devuelve: Diccionario final con cobertura, entrenamiento y evaluación.
+    """
     from .parallel import run_partitions
     from .catalog import build_catalog
 

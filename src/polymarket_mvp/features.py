@@ -44,6 +44,14 @@ EDGE = [
 
 
 def snapshot(bids, asks):
+    """Lee los lados de una copia del libro de órdenes. Busca los mejores precios en los niveles válidos y distingue lados vacíos o datos que no se pueden interpretar.
+
+    Argumentos, en el orden de la firma:
+        bids: Lado de compra del libro de órdenes en el formato del evento.
+        asks: Lado de venta del libro de órdenes en el formato del evento.
+
+    Devuelve: Tupla (mejor compra, mejor venta, estado de calidad). Un precio ausente se representa con None.
+    """
     try:
         parsed = []
         for text, bid in [(bids, True), (asks, False)]:
@@ -79,6 +87,15 @@ def snapshot(bids, asks):
 
 
 def partial(batch, ordinal, row_start):
+    """Recibe un lote de eventos y devuelve estadísticas parciales, relaciones y conteos de revisión. Conserva la posición original para resolver empates cuando dos eventos tienen la misma hora.
+
+    Argumentos, en el orden de la firma:
+        batch: Lote de filas originales en una tabla de Apache Arrow.
+        ordinal: Posición del archivo original dentro del inventario.
+        row_start: Posición original de la primera fila del lote.
+
+    Devuelve: Tupla (tabla de características, tabla de relaciones, conteos de revisión).
+    """
     began = time.perf_counter()
     d = pl.from_arrow(batch).with_columns(
         pl.int_range(row_start, row_start + batch.num_rows, dtype=pl.Int64).alias(
@@ -247,6 +264,13 @@ def partial(batch, ordinal, row_start):
 
 
 def merge(frame):
+    """Une resultados parciales que corresponden al mismo grupo y aplica reglas distintas para sumas, extremos y valores de los extremos temporales.
+
+    Argumentos, en el orden de la firma:
+        frame: Tabla de resultados parciales que se van a combinar.
+
+    Devuelve: Tabla con una fila resumida por clave.
+    """
     if not frame.height:
         return frame
     expr = []

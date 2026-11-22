@@ -19,6 +19,16 @@ SPLITS = {
 
 
 def build_census(series, root, splits=None, buckets=128):
+    """Conserva la primera forma de agrupar observaciones y contar bloques aptos. Queda disponible con el nombre build_census_legacy para comparaciones.
+
+    Argumentos, en el orden de la firma:
+        series: Rutas de las series temporales ya consolidadas.
+        root: Carpeta raíz de los archivos que administra esta operación.
+        splits: Intervalos de fechas por conjunto, con inicio incluido y final excluido.
+        buckets: Cantidad de grupos de trabajo para repartir la operación.
+
+    Devuelve: Diccionario con los conteos de ventanas, exclusiones y ubicación del índice.
+    """
     root = Path(root)
     root.mkdir(parents=True, exist_ok=True)
     splits = splits or SPLITS
@@ -190,6 +200,15 @@ def build_census(series, root, splits=None, buckets=128):
 
 
 def select_training(census_root, budget, seed=2026):
+    """Clasifica las ventanas aptas por fecha, condición, fuente y actividad. Calcula el mínimo de representación por activo y grupo. Si quedan plazas, elige más ejemplos mediante un orden reproducible y guarda la selección.
+
+    Argumentos, en el orden de la firma:
+        census_root: Carpeta que contiene el censo y sus índices.
+        budget: Cantidad máxima de ventanas que se pueden seleccionar.
+        seed: Número inicial para reproducir el orden de selección.
+
+    Devuelve: Diccionario con el mínimo, el presupuesto y la selección guardada.
+    """
     root = Path(census_root)
     from .storage import digest
 
@@ -293,7 +312,18 @@ def select_training(census_root, budget, seed=2026):
 def pack_windows(
     census_root, output, split, selected=False, deadline=None, reserve_bytes=0
 ):
-    """Stream compact locators and write memmaps; never materialize the index in RAM."""
+    """Comprueba el espacio, ordena las referencias por ubicación y lee cada grupo de Parquet cuando le toca. Prepara archivos numéricos con valores, marcas de presencia y posiciones del objetivo. Guarda las huellas antes de confirmar el paquete.
+
+    Argumentos, en el orden de la firma:
+        census_root: Carpeta que contiene el censo y sus índices.
+        output: Carpeta donde se guardan los resultados de esta operación.
+        split: Conjunto de fechas que se prepara o evalúa.
+        selected: Indica si se usa la selección guardada en vez del índice completo.
+        deadline: Hora límite en segundos desde el inicio de 1970, o None para trabajar sin plazo.
+        reserve_bytes: Bytes que se deben dejar libres en el disco.
+
+    Devuelve: Número de ventanas confirmadas en el paquete.
+    """
     from .storage import digest
     import fcntl, shutil, time
 
@@ -418,7 +448,15 @@ def pack_windows(
 
 
 def repartition_census(source_root, destination, splits):
-    """Change experimental temporal splits using the index, without rereading features."""
+    """Aplica otros cortes de fechas a un índice de ventanas existente sin repetir la lectura de las series. Vuelve a contar exclusiones y ejemplos aptos.
+
+    Argumentos, en el orden de la firma:
+        source_root: Carpeta del censo que se utilizará como punto de partida.
+        destination: Carpeta donde se guardará el censo con los nuevos cortes.
+        splits: Intervalos de fechas por conjunto, con inicio incluido y final excluido.
+
+    Devuelve: Diccionario con los conteos tras aplicar los nuevos cortes.
+    """
     source_root = Path(source_root)
     destination = Path(destination)
     destination.mkdir(parents=True, exist_ok=True)
@@ -471,6 +509,18 @@ build_census_legacy = build_census
 def build_census(
     series, root, splits=None, buckets=16, deadline=None, canonical_unique=False
 ):
+    """Lee las series verificadas y enumera bloques observados de 512 segundos. Ordena la lectura por las fechas internas de los archivos para terminar días cuando ya no pueden aparecer observaciones anteriores.
+
+    Argumentos, en el orden de la firma:
+        series: Rutas de las series temporales ya consolidadas.
+        root: Carpeta raíz de los archivos que administra esta operación.
+        splits: Intervalos de fechas por conjunto, con inicio incluido y final excluido.
+        buckets: Cantidad de grupos de trabajo para repartir la operación.
+        deadline: Hora límite en segundos desde el inicio de 1970, o None para trabajar sin plazo.
+        canonical_unique: Indica que las claves activo, condición y segundo ya son únicas.
+
+    Devuelve: Diccionario con los conteos de ventanas, exclusiones y ubicación del índice.
+    """
     import shutil
     import pyarrow.compute as pc
 
@@ -573,6 +623,13 @@ def build_census(
     chunk = 0
 
     def finalize(day):
+        """Reúne los trozos de un día, aplica las reglas a cada conjunto de activos, guarda los valores de ventanas aptas y añade al índice sus ubicaciones y las exclusiones. Retira el trabajo provisional de ese día.
+
+        Argumentos, en el orden de la firma:
+            day: Día interno que se puede finalizar sin esperar más observaciones.
+
+        Devuelve: None. El resultado queda guardado o se aplica como efecto de la operación.
+        """
         nonlocal total, eligible
         folders = sorted(stage.glob(f'day={day}/bucket=*'))
         for folder in folders:

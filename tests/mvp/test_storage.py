@@ -4,7 +4,21 @@ import pyarrow as pa
 from polymarket_mvp.storage import Manifest,digest
 
 class PublicationTests(unittest.TestCase):
+    """Provoca un fallo antes de anotar una confirmación, vuelve a publicar y comprueba que una alteración del archivo se detecte.
+
+    Argumentos al crear la instancia, en orden:
+        Ninguno.
+
+    Instancia: Agrupa comprobaciones que el ejecutor de pruebas llama por nombre.
+    """
     def test_crash_retry_and_corruption(self):
+        """Provoca un fallo antes de anotar una confirmación, vuelve a publicar y comprueba que una alteración del archivo se detecte.
+
+        Argumentos, en el orden de la firma:
+            self: Instancia sobre la que se realiza la operación. Python la pasa automáticamente.
+
+        Devuelve: None. Si una comprobación falla, la prueba informa el error.
+        """
         with tempfile.TemporaryDirectory() as root:
             m = Manifest(root)
             t = pa.table({'value': [1, 2]})
@@ -22,6 +36,13 @@ class PublicationTests(unittest.TestCase):
             m.db.close()
 
     def test_verified_replacement_precedes_retirement(self):
+        """Comprueba que el registro solo retire los archivos parciales después de verificar las series que los sustituyen.
+
+        Argumentos, en el orden de la firma:
+            self: Instancia sobre la que se realiza la operación. Python la pasa automáticamente.
+
+        Devuelve: None. Si una comprobación falla, la prueba informa el error.
+        """
         import pyarrow.parquet as pq
         with tempfile.TemporaryDirectory() as root:
             m=Manifest(root);t=pa.table({'value':[1,2]})

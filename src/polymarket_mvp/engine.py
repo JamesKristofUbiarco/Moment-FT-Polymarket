@@ -24,6 +24,13 @@ FEATURE_SOURCE = Path(__file__).with_name('features.py').read_text()
 
 
 def usage():
+    """Mide la memoria del proceso, el tiempo de procesador y los bytes leídos o escritos según el sistema. El pico de un proceso no representa toda la memoria del equipo.
+
+    Argumentos, en el orden de la firma:
+        Ninguno.
+
+    Devuelve: Diccionario con memoria, tiempo de procesador y bytes leídos o escritos.
+    """
     p = psutil.Process()
     io = p.io_counters()
     return dict(
@@ -51,6 +58,22 @@ def _process(
     deadline=None,
     dictionary_read=False,
 ):
+    """Convierte un original en resultados parciales y un registro verificable de avance. Acepta lectura local y lectura remota de prueba.
+
+    Argumentos, en el orden de la firma:
+        entry: Ficha del original con su ruta, tamaño, huella y posición en el inventario.
+        source: Ruta del original local. En lectura remota se utiliza la ficha del archivo.
+        root: Carpeta raíz de los archivos que administra esta operación.
+        mode: Forma de lectura del original, local o remota.
+        batch_size: Cantidad máxima de ejemplos o filas por lote, según esta operación.
+        groups_per_unit: Cantidad de grupos de filas de Parquet por unidad confirmable.
+        max_groups: Número máximo de grupos para una lectura parcial, o None para leer todos.
+        stream_groups: Indica si se recorren varios grupos en una misma lectura por lotes.
+        deadline: Hora límite en segundos desde el inicio de 1970, o None para trabajar sin plazo.
+        dictionary_read: Pide al lector representar ciertos textos con una lista de equivalencias.
+
+    Devuelve: Diccionario con conteos, avance, tiempos y mediciones del original.
+    """
     root = Path(root)
     root.mkdir(parents=True, exist_ok=True)
     m = Manifest(root / 'parts')
@@ -89,6 +112,14 @@ def _process(
         fetch = f._fetch_range
 
         def counted(start, end):
+            """Envuelve la petición remota de un intervalo de bytes y anota su duración y tamaño para distinguir peticiones de red de grupos procesados.
+
+            Argumentos, en el orden de la firma:
+                start: Primer byte solicitado.
+                end: Límite final del intervalo de bytes.
+
+            Devuelve: Bytes recibidos para el intervalo solicitado.
+            """
             t = time.perf_counter()
             data = fetch(start, end)
             requests.append(
@@ -437,6 +468,16 @@ def _process(
 
 
 def _consolidate(root, buckets=None, deadline=None, sparse_merge=False):
+    """Combina los parciales para producir una fila por activo, condición y segundo. Define cómo sumar conteos, conservar extremos y escoger primer y último valor con un desempate reproducible.
+
+    Argumentos, en el orden de la firma:
+        root: Carpeta raíz de los archivos que administra esta operación.
+        buckets: Cantidad de grupos de trabajo para repartir la operación.
+        deadline: Hora límite en segundos desde el inicio de 1970, o None para trabajar sin plazo.
+        sparse_merge: Activa la variante que combina por separado las claves repetidas.
+
+    Devuelve: Diccionario de conteos, ubicaciones, huellas y tiempos de las series.
+    """
     import duckdb
     import math
     from .storage import digest
@@ -518,6 +559,13 @@ def _consolidate(root, buckets=None, deadline=None, sparse_merge=False):
         cycle = 0
 
         def flush_bucket(bucket):
+            """Reúne las tablas pendientes de un grupo y escribe sus filas en el archivo asignado a ese grupo.
+
+            Argumentos, en el orden de la firma:
+                bucket: Identificador del grupo de filas que se va a escribir.
+
+            Devuelve: None. El resultado queda guardado o se aplica como efecto de la operación.
+            """
             if not buffer_rows.get(bucket, 0):
                 return
             table = pa.concat_tables(buffers[bucket])
@@ -535,6 +583,13 @@ def _consolidate(root, buckets=None, deadline=None, sparse_merge=False):
             buffer_rows[bucket] = 0
 
         def write_bucket(item):
+            """Acumula la parte recién repartida para un grupo. Cuando reúne suficientes filas, llama a la escritura del grupo.
+
+            Argumentos, en el orden de la firma:
+                item: Pareja con la clave del grupo y la tabla que se añade.
+
+            Devuelve: None. El resultado queda guardado o se aplica como efecto de la operación.
+            """
             key, sub = item
             bucket = int(key[0])
             table = sub.drop('_bucket').to_arrow()
@@ -544,6 +599,13 @@ def _consolidate(root, buckets=None, deadline=None, sparse_merge=False):
                 flush_bucket(bucket)
 
         def close_cycle():
+            """Termina los escritores del turno para liberar sus archivos abiertos antes de continuar.
+
+            Argumentos, en el orden de la firma:
+                Ninguno.
+
+            Devuelve: None. El resultado queda guardado o se aplica como efecto de la operación.
+            """
             for bucket in list(buffers):
                 flush_bucket(bucket)
             for writer in writers.values():
@@ -728,6 +790,16 @@ def _consolidate(root, buckets=None, deadline=None, sparse_merge=False):
 
 
 def consolidate(root, buckets=None, deadline=None, sparse_merge=False):
+    """Evita que dos consolidaciones escriban a la vez en la misma carpeta y llama al cálculo de unión.
+
+    Argumentos, en el orden de la firma:
+        root: Carpeta raíz de los archivos que administra esta operación.
+        buckets: Cantidad de grupos de trabajo para repartir la operación.
+        deadline: Hora límite en segundos desde el inicio de 1970, o None para trabajar sin plazo.
+        sparse_merge: Activa la variante que combina por separado las claves repetidas.
+
+    Devuelve: Diccionario con el resultado confirmado de la consolidación.
+    """
     import fcntl
 
     root = Path(root)
@@ -738,6 +810,16 @@ def consolidate(root, buckets=None, deadline=None, sparse_merge=False):
 
 
 def process(entry, source, root, **kwargs):
+    """Evita que dos lecturas escriban a la vez en la misma carpeta y llama al procesamiento de un original.
+
+    Argumentos, en el orden de la firma:
+        entry: Ficha del original con su ruta, tamaño, huella y posición en el inventario.
+        source: Ruta del original local. En lectura remota se utiliza la ficha del archivo.
+        root: Carpeta raíz de los archivos que administra esta operación.
+        **kwargs: Opciones por nombre que se pasan directamente a _process.
+
+    Devuelve: Diccionario con el resultado de la lectura y extracción.
+    """
     import fcntl
 
     root = Path(root)
@@ -748,7 +830,13 @@ def process(entry, source, root, **kwargs):
 
 
 def verify_series(report):
-    """Validate canonical objects before reusing a completed partition."""
+    """Comprueba que las salidas anunciadas estén presentes, que sus huellas coincidan y que la suma de filas corresponda al reporte.
+
+    Argumentos, en el orden de la firma:
+        report: Reporte de consolidación con rutas, huellas y conteo esperado.
+
+    Devuelve: Número total de filas verificadas.
+    """
     from .storage import digest
 
     rows = 0

@@ -196,3 +196,20 @@ El entrenamiento usa datos anteriores al 21 de junio de 2026. La validación va 
 - La prueba exacta en Colab y la medición integral de consumo eléctrico no se realizaron.
 - El último full_benchmark.json describe una reanudación corta. El tiempo real de procesamiento debe consultarse en mission.json, como explica el informe.
 - Algunas celdas del notebook y herramientas conservan referencias a ensayos previos. Las métricas finales están en full_result.json y full_evaluation/.
+
+## Revisar cambios de notebooks en Git
+
+Ejecuta una vez por copia del repositorio, con uv instalado:
+
+    sh herramientas/configurar_git_notebooks.sh
+
+El script instala las herramientas fuera del entorno del proyecto y configura solo este repositorio de Git. Al preparar un archivo para un commit con `git add`, nbstripout quita las salidas, los contadores de ejecución y los datos de edición pasajeros de la copia que guardará Git. Los archivos de trabajo conservan sus resultados. Se mantienen los identificadores de las celdas y la configuración necesaria de Jupyter y Colab. Guarda los resultados que quieras conservar como informes o archivos aparte.
+
+Para comparar un notebook por celdas, usa:
+
+    git diff -- mvp_polymarket_moment_lora.ipynb
+    git diff --cached -- mvp_polymarket_moment_lora.ipynb
+
+nbdime muestra el texto o código que cambió en cada celda y ayuda cuando dos ramas editan un mismo notebook. Si hay un conflicto, revisa el resultado antes de guardar la unión. GitHub usa su propio visor. La configuración local no cambia cómo GitHub presenta los cambios.
+
+El proyecto mantiene los archivos .ipynb como fuente de trabajo para abrirlos directamente en Jupyter y Colab. [nbstripout](https://github.com/kynan/nbstripout) · [nbdime](https://nbdime.readthedocs.io/en/latest/vcs.html)

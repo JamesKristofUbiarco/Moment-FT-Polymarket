@@ -26,16 +26,46 @@ from .storage import digest
 
 
 class WindowDataset(Dataset):
+    """Colección de ventanas que se consultan por número sin cargar todo el conjunto.
+
+    Argumentos al crear la instancia, en orden:
+        root: Carpeta raíz de los archivos que administra esta operación.
+
+    Instancia: Expone x, observed y target, los valores, las marcas de observación y las posiciones objetivo.
+    """
     def __init__(self, root):
+        """Abre desde disco los valores, las marcas de observación y las posiciones objetivo. Mantiene los archivos disponibles por tramos en vez de cargar todas las ventanas en memoria.
+
+        Argumentos, en el orden de la firma:
+            self: Instancia sobre la que se realiza la operación. Python la pasa automáticamente.
+            root: Carpeta del paquete numérico de ventanas.
+
+        Devuelve: None. Deja preparada la instancia.
+        """
         self.root = Path(root)
         self.x = np.load(self.root / 'x.npy', mmap_mode='r')
         self.observed = np.load(self.root / 'observed.npy', mmap_mode='r')
         self.target = np.load(self.root / 'target.npy', mmap_mode='r')
 
     def __len__(self):
+        """Cuenta los ejemplos a partir de la lista que guarda la posición del objetivo de cada uno.
+
+        Argumentos, en el orden de la firma:
+            self: Instancia sobre la que se realiza la operación. Python la pasa automáticamente.
+
+        Devuelve: Número de ventanas guardadas.
+        """
         return len(self.target)
 
     def __getitem__(self, i):
+        """Recupera una ventana, guarda aparte los ocho valores que se deben reconstruir y tapa el objetivo y el futuro en la entrada visible. Una máscara marca dónde hay información y qué posiciones quedan a la vista del modelo.
+
+        Argumentos, en el orden de la firma:
+            self: Instancia sobre la que se realiza la operación. Python la pasa automáticamente.
+            i: Posición de la entrada, empezando por cero.
+
+        Devuelve: Diccionario con la entrada, máscaras, valores objetivo y posición del ejemplo.
+        """
         target = int(self.target[i])
         values = np.array(self.x[i], copy=True)
         observed = np.array(self.observed[i], copy=True)
@@ -58,6 +88,13 @@ class WindowDataset(Dataset):
 
 
 def load_base(device):
+    """Carga la versión fijada de MOMENT Small en modo reconstrucción. Reconstruir significa estimar valores ocultos dentro de una ventana.
+
+    Argumentos, en el orden de la firma:
+        device: Procesador o tarjeta gráfica donde se realizan los cálculos.
+
+    Devuelve: Modelo MOMENT inicializado en el dispositivo indicado.
+    """
     model = MOMENTPipeline.from_pretrained(
         'AutonLab/MOMENT-1-small',
         revision=MODEL_REVISION,
@@ -68,6 +105,13 @@ def load_base(device):
 
 
 def adapter(base):
+    """Añade a las proyecciones de consulta y valor unas matrices pequeñas llamadas adaptadores LoRA. Su rango fija su tamaño. También deja entrenable la cabeza, que convierte los cálculos internos en una respuesta.
+
+    Argumentos, en el orden de la firma:
+        base: Modelo preentrenado al que se añadirán las partes ajustables.
+
+    Devuelve: Modelo con adaptadores LoRA y cabeza entrenable.
+    """
     return get_peft_model(
         base,
         LoraConfig(
@@ -82,6 +126,15 @@ def adapter(base):
 
 
 def prediction(model, batch, device):
+    """Procesa un grupo de ventanas a la vez y extrae solo las ocho posiciones que se compararán con el objetivo. En la tarjeta gráfica usa BF16, una representación numérica que ocupa menos memoria.
+
+    Argumentos, en el orden de la firma:
+        model: Modelo utilizado para predecir o guardar su estado.
+        batch: Lote de entradas que se procesa de una vez.
+        device: Procesador o tarjeta gráfica donde se realizan los cálculos.
+
+    Devuelve: Arreglo numérico con los ocho valores estimados por ejemplo.
+    """
     positions = (
         batch['target'].to(device)[:, None] + torch.arange(8, device=device)[None, :]
     )
@@ -97,6 +150,13 @@ def prediction(model, batch, device):
 
 
 def sync(device):
+    """Espera a que termine lo enviado a la tarjeta gráfica antes de medir el tiempo.
+
+    Argumentos, en el orden de la firma:
+        device: Procesador o tarjeta gráfica donde se realizan los cálculos.
+
+    Devuelve: None. El resultado queda guardado o se aplica como efecto de la operación.
+    """
     if device.type == 'cuda':
         torch.cuda.synchronize()
 
@@ -105,6 +165,16 @@ def sync(device):
 
 
 def checkpoint(root, model, optimizer, state):
+    """Guarda un punto desde el cual puede continuar el entrenamiento. Incluye pesos entrenables, posición de lectura, estado de las elecciones aleatorias y estado de la regla que actualiza los pesos. Verifica el archivo por huella.
+
+    Argumentos, en el orden de la firma:
+        root: Carpeta raíz de los archivos que administra esta operación.
+        model: Modelo utilizado para predecir o guardar su estado.
+        optimizer: Objeto que conserva y aplica la regla con que se actualizan los pesos.
+        state: Datos de avance y configuración que acompañan al punto de recuperación.
+
+    Devuelve: None. El resultado queda guardado o se aplica como efecto de la operación.
+    """
     root = Path(root)
     name = f'checkpoint_{state["step"]:09d}_{uuid.uuid4().hex}.pt'
     tmp = root / (name + '.tmp')
@@ -140,6 +210,20 @@ def train(
     benchmark=False,
     deadline=None,
 ):
+    """Comprueba los archivos de entrada y entrena las partes habilitadas sobre los ejemplos seleccionados. Puede iniciar desde el modelo original o continuar desde un punto guardado compatible.
+
+    Argumentos, en el orden de la firma:
+        pack: Carpeta del paquete de ventanas preparadas.
+        root: Carpeta raíz de los archivos que administra esta operación.
+        microbatch: Cantidad de ejemplos que pasan juntos por el modelo.
+        effective_batch: Cantidad de ejemplos que contribuyen a una actualización del modelo.
+        resume: Indica si el entrenamiento debe continuar desde un punto guardado.
+        max_steps: Máximo de actualizaciones permitido, o None para usar el recorrido previsto.
+        benchmark: Marca el entrenamiento como una medición de rendimiento.
+        deadline: Hora límite en segundos desde el inicio de 1970, o None para trabajar sin plazo.
+
+    Devuelve: Pareja (modelo ajustado, reporte de entrenamiento y cobertura).
+    """
     root = Path(root)
     root.mkdir(parents=True, exist_ok=True)
     pack_receipt = json.loads((Path(pack) / 'pack.json').read_text())
@@ -325,6 +409,18 @@ def train(
 
 
 def evaluate(pack, trained, root, batch_size=64, calibration=None, deadline=None):
+    """Compara la reconstrucción de MOMENT original y LoRA con repetir el último valor visible. Escribe por ventana el error absoluto y cuadrático y reúne resultados por activo y condición.
+
+    Argumentos, en el orden de la firma:
+        pack: Carpeta del paquete de ventanas preparadas.
+        trained: Modelo ajustado que se comparará con las referencias.
+        root: Carpeta raíz de los archivos que administra esta operación.
+        batch_size: Cantidad máxima de ejemplos o filas por lote, según esta operación.
+        calibration: Umbral de error ya calculado, o None para calcularlo con este conjunto.
+        deadline: Hora límite en segundos desde el inicio de 1970, o None para trabajar sin plazo.
+
+    Devuelve: Diccionario con errores, cantidad de ventanas, umbral y ruta de episodios.
+    """
     receipt = json.loads((Path(pack) / 'pack.json').read_text())
     if 'hashes' not in receipt:
         raise ValueError('Rebuild legacy evaluation pack to establish tensor integrity')
@@ -462,7 +558,14 @@ def evaluate(pack, trained, root, batch_size=64, calibration=None, deadline=None
 
 
 def verify_adapter(root, device=None):
-    """Reload the exported PEFT adapter/head and compare every trained tensor."""
+    """Recarga el adaptador guardado y compara cada valor entrenado con su punto de recuperación. Registra si coinciden y la huella del punto comprobado.
+
+    Argumentos, en el orden de la firma:
+        root: Carpeta raíz de los archivos que administra esta operación.
+        device: Procesador o tarjeta gráfica donde se realizan los cálculos.
+
+    Devuelve: Diccionario con el resultado de la comprobación de los valores entrenados.
+    """
     from peft import PeftModel
 
     root = Path(root)

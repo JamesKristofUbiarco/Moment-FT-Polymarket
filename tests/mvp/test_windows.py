@@ -8,7 +8,21 @@ from polymarket_mvp.windows import build_census,select_training,pack_windows
 from polymarket_mvp.model import WindowDataset
 
 class WindowTests(unittest.TestCase):
+    """Crea series con fechas conocidas y comprueba la asignación temporal, el mínimo de cobertura y el ocultamiento del objetivo.
+
+    Argumentos al crear la instancia, en orden:
+        Ninguno.
+
+    Instancia: Agrupa comprobaciones que el ejecutor de pruebas llama por nombre.
+    """
     def test_full_census_strict_splits_minimum_and_masks(self):
+        """Crea series con fechas conocidas y comprueba la asignación temporal, el mínimo de cobertura y el ocultamiento del objetivo.
+
+        Argumentos, en el orden de la firma:
+            self: Instancia sobre la que se realiza la operación. Python la pasa automáticamente.
+
+        Devuelve: None. Si una comprobación falla, la prueba informa el error.
+        """
         rows=[dict(asset_id=a,condition_id='c',second=i,spread_last=.01+i%7*.001,event_ts_ms_last=i*1000,
                    file_ordinal_last=0,row_position_last=i,events=3,n_v1=0,n_v2=3) for a in ['a','b'] for i in range(1536)]
         with tempfile.TemporaryDirectory() as d:

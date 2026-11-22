@@ -26,6 +26,26 @@ def run_partitions(
     optimized=False,
     heartbeat=None,
 ):
+    """Organiza varios originales sin dejar que todos pidan disco y memoria al mismo tiempo. Cada original termina con un resumen o un error registrado.
+
+    Argumentos, en el orden de la firma:
+        entries: Lista de fichas de los originales que deben procesarse.
+        root: Carpeta raíz de los archivos que administra esta operación.
+        tag: Etiqueta con la que se identifican los reportes de la corrida.
+        workers: Número máximo de trabajos simultáneos.
+        consolidators: Número máximo de consolidaciones simultáneas.
+        deadline: Hora límite en segundos desde el inicio de 1970, o None para trabajar sin plazo.
+        output_group: Grupo de carpetas que determina dónde se guardan las particiones.
+        reclaim: Indica si se retiran los archivos sustituibles tras verificar los resultados.
+        reuse: Indica si se buscan resultados compatibles de trabajos anteriores.
+        disk_reserve: Bytes de disco que deben quedar libres.
+        scratch_factor: Multiplicador del tamaño de cada original para calcular el espacio temporal.
+        ram_budget: Presupuesto de memoria en bytes para los trabajadores.
+        optimized: Habilita las variantes de lectura y unión optimizadas.
+        heartbeat: Función opcional que registra periódicamente que la misión sigue activa.
+
+    Devuelve: Diccionario de avance, errores, cobertura y tiempos de los trabajos.
+    """
     root = Path(root)
     start = time.perf_counter()
     sem = threading.Semaphore(consolidators)
@@ -36,6 +56,14 @@ def run_partitions(
 
     @contextmanager
     def reserve(kind, need):
+        """Comprueba que queda el recurso solicitado, espera si hace falta y libera la reserva al salir del bloque que lo usa.
+
+        Argumentos, en el orden de la firma:
+            kind: Tipo de recurso que se reserva.
+            need: Cantidad de bytes que requiere la operación.
+
+        Devuelve: Un bloque de uso con with. La operación cede el control sin entregar un valor.
+        """
         if not need:
             yield
             return
@@ -64,6 +92,14 @@ def run_partitions(
                 held[kind] -= need
 
     def run_child(args, log_path):
+        """Lanza otro proceso de Python para leer o consolidar. Guarda su salida en un archivo de registro y comprueba cómo terminó.
+
+        Argumentos, en el orden de la firma:
+            args: Argumentos que recibe el proceso de trabajo.
+            log_path: Ruta del registro que recibe la salida del proceso.
+
+        Devuelve: None. El resultado queda guardado o se aplica como efecto de la operación.
+        """
         env = dict(os.environ, POLARS_MAX_THREADS='4', OMP_NUM_THREADS='4')
         with log_path.open('a') as log:
             process = subprocess.Popen(
@@ -83,6 +119,13 @@ def run_partitions(
             )
 
     def run_one(entry):
+        """Busca un resultado compatible de un archivo, o reserva recursos para descargarlo, leerlo y consolidarlo. Retira los temporales cuando están confirmados sus sustitutos.
+
+        Argumentos, en el orden de la firma:
+            entry: Ficha del original con su ruta, tamaño, huella y posición en el inventario.
+
+        Devuelve: Reporte guardado para el original, con marca de reutilización cuando corresponde.
+        """
         if deadline and time.time() >= deadline:
             raise TimeoutError(
                 'Approved budget reached before downloading next original'

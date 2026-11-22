@@ -5,7 +5,21 @@ from polars.testing import assert_frame_equal
 from polymarket_mvp.features import partial,merge
 
 class FeaturesTests(unittest.TestCase):
+    """Comprueba que separar los eventos en lotes no cambie los resultados cuando llegan fuera de orden y el último precio no es válido.
+
+    Argumentos al crear la instancia, en orden:
+        Ninguno.
+
+    Instancia: Agrupa comprobaciones que el ejecutor de pruebas llama por nombre.
+    """
     def test_batch_invariance_with_unordered_edges_and_invalid_close(self):
+        """Comprueba que separar los eventos en lotes no cambie los resultados cuando llegan fuera de orden y el último precio no es válido.
+
+        Argumentos, en el orden de la firma:
+            self: Instancia sobre la que se realiza la operación. Python la pasa automáticamente.
+
+        Devuelve: None. Si una comprobación falla, la prueba informa el error.
+        """
         rows=[]
         for i in [20,2,9,1,5,20,35]:
             rows.append(dict(asset_id='a',condition_id='c',event_ts_ms=1000+i*100,event_type='price_change',

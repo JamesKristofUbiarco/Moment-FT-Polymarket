@@ -6,7 +6,21 @@ import pyarrow.parquet as pq
 from polymarket_mvp.engine import process,consolidate
 
 class EngineTests(unittest.TestCase):
+    """Construye un original pequeño con datos de ejemplo, lo procesa por grupos y comprueba que la consolidación y los conteos estén de acuerdo.
+
+    Argumentos al crear la instancia, en orden:
+        Ninguno.
+
+    Instancia: Agrupa comprobaciones que el ejecutor de pruebas llama por nombre.
+    """
     def test_streamed_groups_consolidation_and_retry(self):
+        """Construye un original pequeño con datos de ejemplo, lo procesa por grupos y comprueba que la consolidación y los conteos estén de acuerdo.
+
+        Argumentos, en el orden de la firma:
+            self: Instancia sobre la que se realiza la operación. Python la pasa automáticamente.
+
+        Devuelve: None. Si una comprobación falla, la prueba informa el error.
+        """
         rows=[dict(asset_id='a',condition_id='c',event_ts_ms=1000+i,event_type='price_change',best_bid=.4+i*.001,
                    best_ask=.6,bids_json=None,asks_json=None,source_archive='v2',size=1.,price=.5,side='BUY') for i in range(30)]
         table=pa.Table.from_pylist(rows)

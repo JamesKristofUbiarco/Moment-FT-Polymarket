@@ -7,6 +7,13 @@ from .download import inventory, atomic_json
 
 
 def progress(root):
+    """Lee los estados escritos para los experimentos y comprueba si el proceso aún existe. Así distingue un mensaje antiguo de un trabajo activo.
+
+    Argumentos, en el orden de la firma:
+        root: Carpeta raíz de los archivos que administra esta operación.
+
+    Devuelve: Lista de estados y comprobaciones de actividad por experimento.
+    """
     root = Path(root)
     result = []
     for path in sorted((root / 'benchmarks').glob('*/status.json')):
@@ -35,7 +42,13 @@ DISK_RESERVE = 32 * 1024**3
 
 
 def audit_benchmark(root):
-    """Read the exact cohort used for the measured concurrent wall time."""
+    """Reúne los informes de los cuatro archivos de referencia y sus tiempos de lectura, transformación, unión y escritura. Valida que los totales coincidan con el informe del grupo.
+
+    Argumentos, en el orden de la firma:
+        root: Carpeta raíz de los archivos que administra esta operación.
+
+    Devuelve: Diccionario con las mediciones reunidas de los archivos de referencia.
+    """
     root = Path(root)
     cohort_path = root / "parallel4_benchmark.json"
     if not cohort_path.exists():
@@ -133,6 +146,15 @@ def audit_benchmark(root):
 
 
 def projection(root, budget_hours=120, preparation=None):
+    """Estima tiempo, disco y cantidad de ventanas con los datos de las pruebas observadas. Comprueba el presupuesto disponible y guarda sus supuestos. Una proyección es una estimación, no una constancia de ejecución.
+
+    Argumentos, en el orden de la firma:
+        root: Carpeta raíz de los archivos que administra esta operación.
+        budget_hours: Horas autorizadas para el recorrido.
+        preparation: Ruta al reporte del ensayo completo de preparación, si se quiere sustituir la predeterminada.
+
+    Devuelve: Diccionario con las estimaciones y las condiciones para iniciar el recorrido.
+    """
     import shutil
     from . import REVISION
 
