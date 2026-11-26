@@ -35,19 +35,19 @@ En esta ejecución el modelo trabajó con el **spread**, la diferencia entre el 
 
 MOMENT ya tenía aprendizaje previo sobre **series temporales**, números ordenados por tiempo. Se ajustó con nuestros datos mediante **LoRA**, una técnica que añade pequeños grupos de parámetros ajustables y conserva los pesos originales. Los parámetros son números internos que determinan cómo calcula sus respuestas.
 
-Se ajustaron **118.792 parámetros**, incluidos los de la salida del modelo. Las predicciones siguen utilizando todos los pesos preentrenados de MOMENT Small.
+La prueba final usó fechas posteriores al entrenamiento y a la validación. Las variantes de MOMENT reconstruyeron los mismos ocho valores ocultos del spread.
 
-La prueba final usó fechas posteriores al entrenamiento y a la validación. La **validación** permite comparar decisiones del modelo antes de hacer la **prueba final**, que mide su desempeño en otro periodo. Los tres métodos recibieron los mismos objetivos.
+| Variante MOMENT | MAE en prueba | RMSE en prueba | Tiempo de entrenamiento |
+|---|---:|---:|---:|
+| Small original | 0,01836 | 0,05844 | — |
+| Small + LoRA r=8 | 0,01157 | **0,04239** | 6 h 19 min |
+| Small + LoRA r=16 | 0,01164 | 0,04259 | 6 h 58 min |
+| Base original | 0,01687 | 0,05552 | — |
+| Base + LoRA r=16 | **0,01153** | 0,04254 | 15 h 6 min |
 
-| Método | Error absoluto medio, MAE | Raíz del error cuadrático medio, RMSE |
-|---|---:|---:|
-| Repetir el último valor observado | **0,00878** | 0,04338 |
-| MOMENT original | 0,01836 | 0,05844 |
-| MOMENT ajustado con LoRA | 0,01157 | **0,04239** |
+**MAE** mide cuánto se equivoca el modelo en promedio. **RMSE** da más peso a los errores grandes. En ambos casos, menos es mejor. Las tres variantes ajustadas mejoraron frente a sus versiones originales. Small r=8 tuvo el menor tiempo de entrenamiento y el menor RMSE. Base r=16 logró el menor MAE, con una ventaja del 0,31 % frente a Small r=8.
 
-**MAE** mide cuánto se equivoca una predicción en promedio, sin importar si queda por arriba o por abajo. **RMSE** da más peso a los errores grandes. En ambas columnas, menos es mejor.
-
-LoRA mejoró ambos errores frente a MOMENT original. Repetir el último valor consiguió el menor MAE y LoRA el menor RMSE. Se guardaron **19.055 episodios candidatos** en la prueba final, con identificadores, periodos y puntuaciones. Su utilidad práctica requiere revisión.
+Con Small r=8 se guardaron **19.055 episodios candidatos** de prueba, con identificadores, periodos y puntuaciones. Su utilidad práctica requiere revisión. [Comparación completa de las variantes MOMENT](INFORME_PRUEBA_INTEGRAL_MVP.md#comparación-de-variantes-moment).
 
 ## Cómo recorre los datos
 

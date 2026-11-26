@@ -114,27 +114,55 @@ Fuente: [reporte del entorno](runs/mvp/environment.json).
 
 Inicio FULL: 10 de noviembre de 2026, 17:44:23 UTC−06. Finalización: 14 de noviembre de 2026, 10:51:19 UTC−06.
 
-| Medición | Duración |
-|---|---:|
-| Primer recorrido FULL de descarga, ingestión y consolidación | 38 h 56 min 27 s |
-| Censo completo, contador interno | 16 h 57 min 19 s |
-| Primera selección completa | 9 min 19 s |
-| Empaquetado de entrenamiento completado | 32 min 37 s |
-| Entrenamiento, contador interno | 6 h 18 min 56 s |
-| Etapa de entrenamiento, incluida carga y verificación | 6 h 20 min 22 s |
-| Empaquetado validación | 10 min 03 s |
-| Evaluación validación, contador interno | 1 h 01 min 28 s |
-| Empaquetado prueba | 9 min 09 s |
-| Evaluación prueba, contador interno | 58 min 33 s |
-| Verificación de cobertura acumulada en reanudaciones | 1 h 09 min 36 s |
-| Intentos de catálogo acumulados | 11 min 23 s |
-| Total acumulado dentro de intentos | 66 h 53 min 42 s |
-| Intervalos entre intentos | 22 h 13 min 14 s |
-| Total de calendario | 89 h 06 min 57 s |
+### Corrida integral con Small r=8
 
-Las filas incluyen mediciones contenidas en otras filas y no deben sumarse directamente. Los intentos incluyen fallos y revalidaciones. Los intervalos entre intentos incluyen espera, recuperación y apagado solicitado. No se midió por separado toda suspensión del equipo dentro de un intento. Por ello, el tiempo dentro de intentos tampoco equivale a horas efectivas de CPU.
+La tabla sigue el orden en que se completaron las etapas. El acumulado suma la primera ejecución completada de cada etapa.
+
+| Medición | Duración individual | Duración acumulada |
+|---|---:|---:|
+| Descarga, ingestión y consolidación | 38 h 56 min 27 s | 38 h 56 min 27 s |
+| Verificación de cobertura | 16 min 04 s | 39 h 12 min 31 s |
+| Catálogo de activos | 01 min 17 s | 39 h 13 min 49 s |
+| Censo de ventanas | 16 h 57 min 24 s | 56 h 11 min 13 s |
+| Selección de ventanas de entrenamiento | 09 min 19 s | 56 h 20 min 32 s |
+| Empaquetado de entrenamiento | 32 min 37 s | 56 h 53 min 08 s |
+| Entrenamiento, carga y verificación | 6 h 20 min 22 s | 63 h 13 min 30 s |
+| Empaquetado de validación | 10 min 03 s | 63 h 23 min 34 s |
+| Evaluación de validación | 1 h 01 min 48 s | 64 h 25 min 22 s |
+| Empaquetado de prueba | 09 min 09 s | 64 h 34 min 31 s |
+| Evaluación de prueba | 58 min 53 s | 65 h 33 min 25 s |
+
+El acumulado de la tabla es **65 h 33 min 25 s**. Al incluir reintentos, revalidaciones y otras tareas entre etapas, se registraron **66 h 53 min 42 s dentro de los intentos**. Pasaron **22 h 13 min 14 s entre intentos**, incluyendo espera, recuperación y un apagado solicitado, para un total de **89 h 06 min 57 s de calendario**. El tiempo dentro de los intentos puede incluir períodos de suspensión del equipo.
 
 La proyección congelada al lanzamiento fue de unas 103,5 horas. La corrida se mantuvo dentro del presupuesto autorizado de 120 horas. El censo necesitó casi 17 horas frente a unas 12,1 horas proyectadas. El trabajo anterior al arranque corresponde a desarrollo y benchmarks, cuyas evidencias individuales se conservan. No hay una contabilidad global fiable de todas las horas de desarrollo.
+
+### Pruebas posteriores con los datos ya procesados
+
+Cada prueba tiene su propio acumulado. Ambas reutilizaron el conjunto de entrenamiento ya empaquetado durante la corrida integral. Volvieron a empaquetar las ventanas de validación y prueba. Los registros de estas pruebas guardaron la duración de entrenamiento y evaluación. Como el empaquetado de evaluación quedó sin cronómetro, los acumulados son **subtotales medidos**, y el tiempo completo de cada prueba fue mayor.
+
+#### Small r=16
+
+| Medición | Duración individual | Duración acumulada |
+|---|---:|---:|
+| Empaquetado de entrenamiento (reutilizado) | 00 s | 00 s |
+| Entrenamiento | 6 h 58 min 21 s | 6 h 58 min 21 s |
+| Empaquetado de validación | Sin medición | — |
+| Evaluación de validación | 1 h 02 min 54 s | 8 h 01 min 16 s |
+| Empaquetado de prueba | Sin medición | — |
+| Evaluación de prueba | 58 min 14 s | 8 h 59 min 30 s |
+
+#### Base r=16
+
+| Medición | Duración individual | Duración acumulada |
+|---|---:|---:|
+| Empaquetado de entrenamiento (reutilizado) | 00 s | 00 s |
+| Entrenamiento | 15 h 06 min 15 s | 15 h 06 min 15 s |
+| Empaquetado de validación | Sin medición | — |
+| Evaluación de validación | 1 h 54 min 06 s | 17 h 00 min 21 s |
+| Empaquetado de prueba | Sin medición | — |
+| Evaluación de prueba | 1 h 50 min 50 s | 18 h 51 min 11 s |
+
+Los subtotales excluyen las pausas, los intentos fallidos y la verificación fuera de los contadores internos. La sección de resultados compara los tiempos de entrenamiento de las tres variantes.
 
 ### Red, fases concurrentes y limitación de instrumentación
 
@@ -263,6 +291,37 @@ Este promedio asigna el mismo peso a cada condición evaluada, independientement
 Persistencia conserva el menor MAE macro. Falta calcular intervalos de confianza por condición/día y estabilidad por subperiodos. Los tokens complementarios y ventanas de una condición no son observaciones independientes.
 
 Fuentes: [entrenamiento](runs/mvp/full_model/training.json), [recarga](runs/mvp/full_model/adapter_verification.json), [validación](runs/mvp/full_evaluation/validation/evaluation.json), [prueba](runs/mvp/full_evaluation/test/evaluation.json).
+
+### Comparación de variantes MOMENT
+
+Cada ajuste usó la misma selección de **33.243.262 ventanas** y realizó **129.857 actualizaciones**. Las variantes reconstruyeron los mismos ocho valores ocultos del spread en **9.044.944 ventanas de validación** y **8.854.254 de prueba**, con periodos separados. Menos error es mejor. El MAE mide la magnitud media del error y el RMSE da más peso a los errores grandes.
+
+| Conjunto | Variante MOMENT | MAE | RMSE |
+|---|---|---:|---:|
+| Validación | Small original | 0,01639049 | 0,05647582 |
+| Validación | Small + LoRA r=8 | 0,01115216 | 0,04302751 |
+| Validación | Small + LoRA r=16 | 0,01119778 | 0,04315787 |
+| Validación | Base original | 0,01523902 | 0,05369571 |
+| Validación | Base + LoRA r=16 | 0,01111017 | 0,04304987 |
+| Prueba | Small original | 0,01835810 | 0,05843636 |
+| Prueba | Small + LoRA r=8 | 0,01156939 | 0,04238525 |
+| Prueba | Small + LoRA r=16 | 0,01164499 | 0,04259098 |
+| Prueba | Base original | 0,01686988 | 0,05551874 |
+| Prueba | Base + LoRA r=16 | 0,01153393 | 0,04253997 |
+
+| Variante ajustada | Parámetros ajustados | Tiempo de entrenamiento | Ventanas/s durante las actualizaciones |
+|---|---:|---:|---:|
+| Small + LoRA r=8 | 118.792 | 6 h 18 min 56 s | 1.466,67 |
+| Small + LoRA r=16 | 233.480 | 6 h 58 min 21 s | 1.328,52 |
+| Base + LoRA r=16 | 595.976 | 15 h 6 min 15 s | 612,25 |
+
+Los tiempos excluyen la preparación de datos y la evaluación. Small procesó 256 ventanas por lote. Base acumuló dos lotes de 128 para conservar 256 ventanas por actualización. Al subir el rango LoRA de 8 a 16 también se duplicó su factor de escala, de 16 a 32.
+
+Las tres variantes ajustadas redujeron ambos errores frente a sus modelos originales. En Small, subir a r=16 añadió unos 39 minutos de entrenamiento y elevó ambos errores. Base r=16 logró el menor MAE de prueba. Frente a Small r=8, su MAE fue **0,31 % menor**, su RMSE fue **0,37 % mayor** y tardó **2,39 veces** en entrenar.
+
+**Small r=8 ofrece el mejor equilibrio observado** si se priorizan el tiempo de entrenamiento y los errores grandes. Queda por comprobar si la pequeña ventaja de Base en MAE se mantiene entre condiciones y fechas. La utilidad de los episodios señalados requiere una revisión por separado.
+
+Los registros locales están en `runs/mvp/full_model/training.json`, `runs/mvp/experiment_r16/result.json` y `runs/mvp/experiment_base_r16/result.json`.
 
 ### Episodios de anomalía
 
