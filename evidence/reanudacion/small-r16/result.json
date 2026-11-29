@@ -1,0 +1,114 @@
+{
+  "adapter_verification": {
+    "checkpoint_sha256": "21eb48d5bac4f770cb7c0b7176495c0e0a16bce333200759f30c2578d1896420",
+    "max_parameter_difference": 0.0,
+    "model_revision": "411e288267f82cce86296dbe4d6c8bc533cc162f",
+    "passed": true,
+    "trained_tensors": 34
+  },
+  "alpha": 32,
+  "comparison": {
+    "test": {
+      "persistence": {
+        "mae": 0.008780946042952618,
+        "rmse": 0.043378296156759276
+      },
+      "r16": {
+        "mae": 0.011644992784165495,
+        "rmse": 0.04259097507081443
+      },
+      "r8": {
+        "mae": 0.011569387529649327,
+        "rmse": 0.042385251753315506
+      }
+    },
+    "validation": {
+      "persistence": {
+        "mae": 0.0082998352024801,
+        "rmse": 0.046594138363792025
+      },
+      "r16": {
+        "mae": 0.011197776328633762,
+        "rmse": 0.04315787356522848
+      },
+      "r8": {
+        "mae": 0.01115215720317524,
+        "rmse": 0.04302750888164174
+      }
+    }
+  },
+  "complete": true,
+  "rank": 16,
+  "training": {
+    "benchmark": false,
+    "complete": true,
+    "current_attempt_seconds": 25101.442619537003,
+    "elapsed_seconds": 25101.442618817004,
+    "epoch_definition": "one pass over frozen selection; not over the eligible census",
+    "gradient_verified": true,
+    "identity": {
+      "code_sha256": "8b32267cc23545072ada9eba689c52faf6d7ca93ed187fea491c7af75c7ceabb",
+      "effective_batch": 256,
+      "lr": 0.0001,
+      "microbatch": 256,
+      "model_revision": "411e288267f82cce86296dbe4d6c8bc533cc162f",
+      "pack_hashes": {
+        "metadata.parquet": "a9339009790c5dc2b0c1997ea6c1d0b73eac4b99c91404b9a2d781a06799990c",
+        "observed.npy": "3e86b776baa96b70fa99fff8aafed1534779f89f7fc5632c828ced54278506bb",
+        "target.npy": "5fc4cbf2b28b1f9fc6b9d67f15fc2e36b64372c3b3500f33f0340d5041609dbe",
+        "x.npy": "07e88895d02fc8e0459a4dc279949c3587125f5c57a9ccdb9fe24f702b4a21e7"
+      },
+      "pack_sha256": "a9339009790c5dc2b0c1997ea6c1d0b73eac4b99c91404b9a2d781a06799990c",
+      "seed": 2026,
+      "windows": 33243262
+    },
+    "optimizer_step_seconds": 25023.979475920423,
+    "optimizer_steps": 129857,
+    "parameter_changes": {
+      "base_model.model.encoder.block.0.layer.0.SelfAttention.q.lora_A.default.weight": 0.09192657470703125,
+      "base_model.model.encoder.block.0.layer.0.SelfAttention.q.lora_B.default.weight": 0.10596143454313278,
+      "base_model.model.encoder.block.0.layer.0.SelfAttention.v.lora_A.default.weight": 0.15365803241729736,
+      "base_model.model.encoder.block.0.layer.0.SelfAttention.v.lora_B.default.weight": 0.1391448676586151,
+      "base_model.model.encoder.block.1.layer.0.SelfAttention.q.lora_A.default.weight": 0.11208978295326233,
+      "base_model.model.encoder.block.1.layer.0.SelfAttention.q.lora_B.default.weight": 0.11028063297271729,
+      "base_model.model.encoder.block.1.layer.0.SelfAttention.v.lora_A.default.weight": 0.1209135577082634,
+      "base_model.model.encoder.block.1.layer.0.SelfAttention.v.lora_B.default.weight": 0.12784796953201294,
+      "base_model.model.encoder.block.2.layer.0.SelfAttention.q.lora_A.default.weight": 0.11300930380821228,
+      "base_model.model.encoder.block.2.layer.0.SelfAttention.q.lora_B.default.weight": 0.13496509194374084,
+      "base_model.model.encoder.block.2.layer.0.SelfAttention.v.lora_A.default.weight": 0.17905908823013306,
+      "base_model.model.encoder.block.2.layer.0.SelfAttention.v.lora_B.default.weight": 0.1573876291513443,
+      "base_model.model.encoder.block.3.layer.0.SelfAttention.q.lora_A.default.weight": 0.13787274062633514,
+      "base_model.model.encoder.block.3.layer.0.SelfAttention.q.lora_B.default.weight": 0.11560668051242828,
+      "base_model.model.encoder.block.3.layer.0.SelfAttention.v.lora_A.default.weight": 0.16068632900714874,
+      "base_model.model.encoder.block.3.layer.0.SelfAttention.v.lora_B.default.weight": 0.14026454091072083,
+      "base_model.model.encoder.block.4.layer.0.SelfAttention.q.lora_A.default.weight": 0.13921695947647095,
+      "base_model.model.encoder.block.4.layer.0.SelfAttention.q.lora_B.default.weight": 0.11973647028207779,
+      "base_model.model.encoder.block.4.layer.0.SelfAttention.v.lora_A.default.weight": 0.134048730134964,
+      "base_model.model.encoder.block.4.layer.0.SelfAttention.v.lora_B.default.weight": 0.13005563616752625,
+      "base_model.model.encoder.block.5.layer.0.SelfAttention.q.lora_A.default.weight": 0.1379387229681015,
+      "base_model.model.encoder.block.5.layer.0.SelfAttention.q.lora_B.default.weight": 0.11831154674291611,
+      "base_model.model.encoder.block.5.layer.0.SelfAttention.v.lora_A.default.weight": 0.18857890367507935,
+      "base_model.model.encoder.block.5.layer.0.SelfAttention.v.lora_B.default.weight": 0.15885110199451447,
+      "base_model.model.encoder.block.6.layer.0.SelfAttention.q.lora_A.default.weight": 0.13413457572460175,
+      "base_model.model.encoder.block.6.layer.0.SelfAttention.q.lora_B.default.weight": 0.10914969444274902,
+      "base_model.model.encoder.block.6.layer.0.SelfAttention.v.lora_A.default.weight": 0.16007550060749054,
+      "base_model.model.encoder.block.6.layer.0.SelfAttention.v.lora_B.default.weight": 0.12800972163677216,
+      "base_model.model.encoder.block.7.layer.0.SelfAttention.q.lora_A.default.weight": 0.1264403760433197,
+      "base_model.model.encoder.block.7.layer.0.SelfAttention.q.lora_B.default.weight": 0.10477261245250702,
+      "base_model.model.encoder.block.7.layer.0.SelfAttention.v.lora_A.default.weight": 0.1360687017440796,
+      "base_model.model.encoder.block.7.layer.0.SelfAttention.v.lora_B.default.weight": 0.10483134537935257,
+      "base_model.model.head.modules_to_save.default.linear.bias": 0.020868612453341484,
+      "base_model.model.head.modules_to_save.default.linear.weight": 0.20905284583568573
+    },
+    "trainable_parameters": 233480,
+    "trained_windows": 33243262,
+    "vram_peak": 1157164544,
+    "windows_per_second": 1328.5201027385574
+  },
+  "training_r8": {
+    "elapsed_seconds": 22735.94810822,
+    "trainable_parameters": 118792,
+    "trained_windows": 33243262,
+    "windows_per_second": 1466.6692418822633
+  }
+}

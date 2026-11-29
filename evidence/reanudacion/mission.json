@@ -1,0 +1,215 @@
+{
+  "attempts": [
+    {
+      "ended_utc": 1794495441.310693,
+      "heartbeat_utc": 1794495441.3106945,
+      "pid": 125730,
+      "stages": [
+        {
+          "complete": true,
+          "ended_utc": 1794494450.5399334,
+          "name": "download_ingestion_consolidation",
+          "seconds": 140187.37526202202,
+          "started_utc": 1794354263.1646714
+        },
+        {
+          "complete": true,
+          "ended_utc": 1794495414.5703297,
+          "name": "coverage_verification",
+          "seconds": 964.0298798084259,
+          "started_utc": 1794494450.5404499
+        },
+        {
+          "ended_utc": 1794495441.3037004,
+          "name": "catalog",
+          "seconds": 26.732861757278442,
+          "started_utc": 1794495414.5708387
+        }
+      ],
+      "started_utc": 1794354263.1635387
+    },
+    {
+      "ended_utc": 1794550386.230065,
+      "heartbeat_utc": 1794550386.230066,
+      "pid": 265207,
+      "stages": [
+        {
+          "complete": true,
+          "ended_utc": 1794548947.4701765,
+          "name": "download_ingestion_consolidation",
+          "seconds": 254.2159457206726,
+          "started_utc": 1794548693.2542307
+        },
+        {
+          "complete": true,
+          "ended_utc": 1794549878.08566,
+          "name": "coverage_verification",
+          "seconds": 930.6149749755859,
+          "started_utc": 1794548947.470685
+        },
+        {
+          "ended_utc": 1794550386.2230358,
+          "name": "catalog",
+          "seconds": 508.13684034347534,
+          "started_utc": 1794549878.0861955
+        }
+      ],
+      "started_utc": 1794548693.252751
+    },
+    {
+      "ended_utc": 1794619614.0347233,
+      "heartbeat_utc": 1794619614.0347242,
+      "pid": 304117,
+      "stages": [
+        {
+          "complete": true,
+          "ended_utc": 1794556579.7700977,
+          "name": "download_ingestion_consolidation",
+          "seconds": 262.3085148334503,
+          "started_utc": 1794556317.461583
+        },
+        {
+          "complete": true,
+          "ended_utc": 1794557927.6756473,
+          "name": "coverage_verification",
+          "seconds": 1347.9049530029297,
+          "started_utc": 1794556579.7706943
+        },
+        {
+          "complete": true,
+          "ended_utc": 1794558004.894153,
+          "name": "catalog",
+          "seconds": 77.21769905090332,
+          "started_utc": 1794557927.676454
+        },
+        {
+          "complete": true,
+          "ended_utc": 1794619048.8017828,
+          "name": "census",
+          "seconds": 61043.90649271011,
+          "started_utc": 1794558004.8952901
+        },
+        {
+          "complete": true,
+          "ended_utc": 1794619608.1209064,
+          "name": "selection",
+          "seconds": 559.3141617774963,
+          "started_utc": 1794619048.8067446
+        },
+        {
+          "ended_utc": 1794619614.0327232,
+          "name": "packing_train",
+          "seconds": 5.910472631454468,
+          "started_utc": 1794619608.1222506
+        }
+      ],
+      "started_utc": 1794556317.4598713
+    },
+    {
+      "ended_utc": 1794635059.4084969,
+      "heartbeat_utc": 1794635057.4675574,
+      "interrupted": true,
+      "pid": 936697,
+      "stages": [
+        {
+          "name": "download_ingestion_consolidation",
+          "started_utc": 1794634969.3705077
+        }
+      ],
+      "started_utc": 1794634969.3682928,
+      "stop_reason": "user_shutdown"
+    },
+    {
+      "ended_utc": 1794675079.7157583,
+      "heartbeat_utc": 1794675079.7157612,
+      "pid": 8629,
+      "stages": [
+        {
+          "complete": true,
+          "ended_utc": 1794640755.6053724,
+          "name": "download_ingestion_consolidation",
+          "seconds": 240.24946761131287,
+          "started_utc": 1794640515.3559048
+        },
+        {
+          "complete": true,
+          "ended_utc": 1794641688.9674494,
+          "name": "coverage_verification",
+          "seconds": 933.3614699840546,
+          "started_utc": 1794640755.6059794
+        },
+        {
+          "complete": true,
+          "ended_utc": 1794641760.1762908,
+          "name": "catalog",
+          "seconds": 71.20816278457642,
+          "started_utc": 1794641688.968128
+        },
+        {
+          "complete": true,
+          "ended_utc": 1794641763.9219098,
+          "name": "census",
+          "seconds": 3.744586706161499,
+          "started_utc": 1794641760.177323
+        },
+        {
+          "complete": true,
+          "ended_utc": 1794641768.800628,
+          "name": "selection",
+          "seconds": 4.877483606338501,
+          "started_utc": 1794641763.9231443
+        },
+        {
+          "complete": true,
+          "ended_utc": 1794643725.4015696,
+          "name": "packing_train",
+          "seconds": 1956.6002924442291,
+          "started_utc": 1794641768.8012772
+        },
+        {
+          "complete": true,
+          "ended_utc": 1794666547.3454106,
+          "name": "training",
+          "seconds": 22821.941016435623,
+          "started_utc": 1794643725.4043941
+        },
+        {
+          "complete": true,
+          "ended_utc": 1794667218.854117,
+          "name": "packing_validation",
+          "seconds": 603.2083175182343,
+          "started_utc": 1794666615.6457994
+        },
+        {
+          "complete": true,
+          "ended_utc": 1794670927.1530676,
+          "name": "evaluation_validation",
+          "seconds": 3708.2969467639923,
+          "started_utc": 1794667218.8561208
+        },
+        {
+          "complete": true,
+          "ended_utc": 1794671544.9294565,
+          "name": "packing_test",
+          "seconds": 549.3200280666351,
+          "started_utc": 1794670995.6094284
+        },
+        {
+          "complete": true,
+          "ended_utc": 1794675078.389717,
+          "name": "evaluation_test",
+          "seconds": 3533.4590060710907,
+          "started_utc": 1794671544.930711
+        }
+      ],
+      "started_utc": 1794640515.3542457
+    }
+  ],
+  "benchmark": "runs/mvp/benchmark_audit.json",
+  "budget_hours": 120.0,
+  "extensions": [],
+  "paused_seconds": 79994.45118260384,
+  "preparation": "runs/mvp/preflight_full/result.json",
+  "revision": "efe472f1f00a62f2cab1fed2851da439d9c1fe11",
+  "started_utc": 1794354263.1635387
+}

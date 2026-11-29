@@ -1,0 +1,1384 @@
+{
+  "adapter_verification": {
+    "checkpoint_sha256": "8015f1b75ab1d37cc65425c39048bd97ed998f5c171b384f6940e62518e27cf4",
+    "max_parameter_difference": 0.0,
+    "model_revision": "411e288267f82cce86296dbe4d6c8bc533cc162f",
+    "passed": true,
+    "trained_tensors": 34
+  },
+  "catalog": {
+    "assets": 3071967,
+    "conditions": 1535992,
+    "conflicts": 0,
+    "observed_pairs": 3071967,
+    "policy": "Preserve reported historical IDs; exclude ambiguous asset/window identities; no global reassignment",
+    "relation_derived_scan_passes": 1
+  },
+  "census": {
+    "canonical_unique": true,
+    "eligible": 51142460,
+    "excluded": {
+      "insufficient_complete_patches": 1631233533,
+      "split_boundary_or_outside": 150822
+    },
+    "final_independent_test": true,
+    "identity": "befbee8eafb9500189fe6a211acef9a69e3244e435a2bbc365a0167faf9b1684",
+    "index": "./runs/mvp/full_census/index.parquet",
+    "index_projection_passes": 1,
+    "normalized_passes": 1,
+    "seconds": 61039.280608789006,
+    "source_derived_passes": 1,
+    "source_footer_passes": 1,
+    "split_counts": {
+      "test": 8854254,
+      "train": 33243262,
+      "validation": 9044944
+    },
+    "splits": {
+      "test": [
+        1784160000,
+        1786406400
+      ],
+      "train": [
+        1771718400,
+        1782000000
+      ],
+      "validation": [
+        1782000000,
+        1784160000
+      ]
+    },
+    "staging_policy": "safe timestamp frontier; normalized days reclaimed",
+    "total_windows": 1682526815,
+    "window_universe": "observed asset-condition blocks only; blocks without events are not enumerated"
+  },
+  "complete": true,
+  "coverage": {
+    "bytes_confirmed": 1177799623341,
+    "coverage": [
+      {
+        "bytes": 3617575528,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-02-22/data_0.parquet",
+        "row_groups": 7683,
+        "rows": 769874796
+      },
+      {
+        "bytes": 3633619499,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-02-23/data_0.parquet",
+        "row_groups": 7363,
+        "rows": 737731823
+      },
+      {
+        "bytes": 3112141783,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-02-24/data_0.parquet",
+        "row_groups": 6058,
+        "rows": 606997859
+      },
+      {
+        "bytes": 2689856366,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-02-25/data_0.parquet",
+        "row_groups": 4279,
+        "rows": 428309182
+      },
+      {
+        "bytes": 3151875145,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-02-26/data_0.parquet",
+        "row_groups": 5493,
+        "rows": 550440717
+      },
+      {
+        "bytes": 3267934299,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-02-27/data_0.parquet",
+        "row_groups": 5699,
+        "rows": 571214410
+      },
+      {
+        "bytes": 3470725593,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-02-28/data_0.parquet",
+        "row_groups": 6110,
+        "rows": 612406242
+      },
+      {
+        "bytes": 4361556009,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-01/data_0.parquet",
+        "row_groups": 7472,
+        "rows": 749125202
+      },
+      {
+        "bytes": 3492455289,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-02/data_0.parquet",
+        "row_groups": 6137,
+        "rows": 615279386
+      },
+      {
+        "bytes": 2943498303,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-03/data_0.parquet",
+        "row_groups": 4888,
+        "rows": 489840638
+      },
+      {
+        "bytes": 3378096645,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-04/data_0.parquet",
+        "row_groups": 5763,
+        "rows": 577534267
+      },
+      {
+        "bytes": 2481797257,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-05/data_0.parquet",
+        "row_groups": 4021,
+        "rows": 402894273
+      },
+      {
+        "bytes": 3948710098,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-06/data_0.parquet",
+        "row_groups": 6575,
+        "rows": 659170294
+      },
+      {
+        "bytes": 3887140418,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-07/data_0.parquet",
+        "row_groups": 6748,
+        "rows": 676602094
+      },
+      {
+        "bytes": 3913077562,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-08/data_0.parquet",
+        "row_groups": 6927,
+        "rows": 694602211
+      },
+      {
+        "bytes": 2235401869,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-09/data_0.parquet",
+        "row_groups": 4062,
+        "rows": 406884654
+      },
+      {
+        "bytes": 3367471990,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-10/data_0.parquet",
+        "row_groups": 5932,
+        "rows": 594518264
+      },
+      {
+        "bytes": 3090366886,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-11/data_0.parquet",
+        "row_groups": 5401,
+        "rows": 541372837
+      },
+      {
+        "bytes": 3828649020,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-12/data_0.parquet",
+        "row_groups": 6527,
+        "rows": 654442307
+      },
+      {
+        "bytes": 2761736859,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-13/data_0.parquet",
+        "row_groups": 4794,
+        "rows": 480463245
+      },
+      {
+        "bytes": 4081847547,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-14/data_0.parquet",
+        "row_groups": 7478,
+        "rows": 749939543
+      },
+      {
+        "bytes": 2466467840,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-15/data_0.parquet",
+        "row_groups": 4555,
+        "rows": 456510989
+      },
+      {
+        "bytes": 3265085186,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-16/data_0.parquet",
+        "row_groups": 5882,
+        "rows": 589536609
+      },
+      {
+        "bytes": 2911242288,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-17/data_0.parquet",
+        "row_groups": 5024,
+        "rows": 503431932
+      },
+      {
+        "bytes": 4513100733,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-18/data_0.parquet",
+        "row_groups": 7875,
+        "rows": 789703077
+      },
+      {
+        "bytes": 1923838678,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-19/data_0.parquet",
+        "row_groups": 3264,
+        "rows": 326660029
+      },
+      {
+        "bytes": 1848113537,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-20/data_0.parquet",
+        "row_groups": 2935,
+        "rows": 293767840
+      },
+      {
+        "bytes": 3087888632,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-21/data_0.parquet",
+        "row_groups": 5202,
+        "rows": 521340102
+      },
+      {
+        "bytes": 3862364023,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-22/data_0.parquet",
+        "row_groups": 6722,
+        "rows": 673826347
+      },
+      {
+        "bytes": 1649061196,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-23/data_0.parquet",
+        "row_groups": 2727,
+        "rows": 273023923
+      },
+      {
+        "bytes": 3504289586,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-24/data_0.parquet",
+        "row_groups": 5624,
+        "rows": 563553372
+      },
+      {
+        "bytes": 2921662465,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-25/data_0.parquet",
+        "row_groups": 4989,
+        "rows": 499978413
+      },
+      {
+        "bytes": 1641370081,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-26/data_0.parquet",
+        "row_groups": 2653,
+        "rows": 265569701
+      },
+      {
+        "bytes": 2207397795,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-27/data_0.parquet",
+        "row_groups": 3525,
+        "rows": 353144918
+      },
+      {
+        "bytes": 2303046911,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-28/data_0.parquet",
+        "row_groups": 3755,
+        "rows": 376081102
+      },
+      {
+        "bytes": 2343812779,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-29/data_0.parquet",
+        "row_groups": 3703,
+        "rows": 370866375
+      },
+      {
+        "bytes": 2443382613,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-30/data_0.parquet",
+        "row_groups": 4018,
+        "rows": 402534557
+      },
+      {
+        "bytes": 3382497644,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-03-31/data_0.parquet",
+        "row_groups": 5485,
+        "rows": 549767873
+      },
+      {
+        "bytes": 2434910069,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-01/data_0.parquet",
+        "row_groups": 4286,
+        "rows": 429429320
+      },
+      {
+        "bytes": 1248243875,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-02/data_0.parquet",
+        "row_groups": 2004,
+        "rows": 200434927
+      },
+      {
+        "bytes": 2381601290,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-03/data_0.parquet",
+        "row_groups": 4532,
+        "rows": 453798573
+      },
+      {
+        "bytes": 2508744562,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-04/data_0.parquet",
+        "row_groups": 5049,
+        "rows": 505915302
+      },
+      {
+        "bytes": 2422685308,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-05/data_0.parquet",
+        "row_groups": 4437,
+        "rows": 444627721
+      },
+      {
+        "bytes": 3681325609,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-06/data_0.parquet",
+        "row_groups": 6565,
+        "rows": 658263576
+      },
+      {
+        "bytes": 1855079765,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-07/data_0.parquet",
+        "row_groups": 3029,
+        "rows": 303271404
+      },
+      {
+        "bytes": 3577294624,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-08/data_0.parquet",
+        "row_groups": 6245,
+        "rows": 626119409
+      },
+      {
+        "bytes": 4062016939,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-09/data_0.parquet",
+        "row_groups": 7070,
+        "rows": 709096394
+      },
+      {
+        "bytes": 4318857210,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-10/data_0.parquet",
+        "row_groups": 7771,
+        "rows": 779464362
+      },
+      {
+        "bytes": 4274869662,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-11/data_0.parquet",
+        "row_groups": 8721,
+        "rows": 874839573
+      },
+      {
+        "bytes": 4836157605,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-12/data_0.parquet",
+        "row_groups": 9951,
+        "rows": 998207671
+      },
+      {
+        "bytes": 5330802570,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-13/data_0.parquet",
+        "row_groups": 10420,
+        "rows": 1045028268
+      },
+      {
+        "bytes": 7918600262,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-14/data_0.parquet",
+        "row_groups": 14550,
+        "rows": 1458303111
+      },
+      {
+        "bytes": 7619291460,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-15/data_0.parquet",
+        "row_groups": 13995,
+        "rows": 1402568577
+      },
+      {
+        "bytes": 8280563371,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-16/data_0.parquet",
+        "row_groups": 15864,
+        "rows": 1589868457
+      },
+      {
+        "bytes": 8776420856,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-17/data_0.parquet",
+        "row_groups": 16856,
+        "rows": 1689226802
+      },
+      {
+        "bytes": 8867885264,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-18/data_0.parquet",
+        "row_groups": 16913,
+        "rows": 1695289540
+      },
+      {
+        "bytes": 8623243055,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-19/data_0.parquet",
+        "row_groups": 16846,
+        "rows": 1688499502
+      },
+      {
+        "bytes": 8335250245,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-20/data_0.parquet",
+        "row_groups": 16048,
+        "rows": 1608421230
+      },
+      {
+        "bytes": 10016458731,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-21/data_0.parquet",
+        "row_groups": 19165,
+        "rows": 1920439189
+      },
+      {
+        "bytes": 10131375418,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-22/data_0.parquet",
+        "row_groups": 19775,
+        "rows": 1982441056
+      },
+      {
+        "bytes": 10054822857,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-23/data_0.parquet",
+        "row_groups": 19837,
+        "rows": 1988655729
+      },
+      {
+        "bytes": 9873628508,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-24/data_0.parquet",
+        "row_groups": 19253,
+        "rows": 1930054008
+      },
+      {
+        "bytes": 9919960728,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-25/data_0.parquet",
+        "row_groups": 19691,
+        "rows": 1973938995
+      },
+      {
+        "bytes": 9638808183,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-26/data_0.parquet",
+        "row_groups": 19346,
+        "rows": 1939840389
+      },
+      {
+        "bytes": 9672440345,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-27/data_0.parquet",
+        "row_groups": 19499,
+        "rows": 1954944587
+      },
+      {
+        "bytes": 6942270468,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-28/data_0.parquet",
+        "row_groups": 13245,
+        "rows": 1327326919
+      },
+      {
+        "bytes": 8313847777,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-29/data_0.parquet",
+        "row_groups": 16537,
+        "rows": 1657676564
+      },
+      {
+        "bytes": 9214503925,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-04-30/data_0.parquet",
+        "row_groups": 18633,
+        "rows": 1867432477
+      },
+      {
+        "bytes": 9136402596,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-01/data_0.parquet",
+        "row_groups": 18170,
+        "rows": 1820963160
+      },
+      {
+        "bytes": 9357284853,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-02/data_0.parquet",
+        "row_groups": 18494,
+        "rows": 1854009011
+      },
+      {
+        "bytes": 9745807739,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-03/data_0.parquet",
+        "row_groups": 17874,
+        "rows": 1791300887
+      },
+      {
+        "bytes": 8133269632,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-04/data_0.parquet",
+        "row_groups": 15425,
+        "rows": 1546821890
+      },
+      {
+        "bytes": 8906029693,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-05/data_0.parquet",
+        "row_groups": 17900,
+        "rows": 1793912324
+      },
+      {
+        "bytes": 8785413732,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-06/data_0.parquet",
+        "row_groups": 17470,
+        "rows": 1750689601
+      },
+      {
+        "bytes": 7676531608,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-07/data_0.parquet",
+        "row_groups": 14669,
+        "rows": 1469924566
+      },
+      {
+        "bytes": 8252040614,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-08/data_0.parquet",
+        "row_groups": 15836,
+        "rows": 1587142195
+      },
+      {
+        "bytes": 9425161250,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-09/data_0.parquet",
+        "row_groups": 18627,
+        "rows": 1867594917
+      },
+      {
+        "bytes": 9408046851,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-10/data_0.parquet",
+        "row_groups": 18721,
+        "rows": 1876509508
+      },
+      {
+        "bytes": 8499521417,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-11/data_0.parquet",
+        "row_groups": 16861,
+        "rows": 1689963010
+      },
+      {
+        "bytes": 9352453149,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-12/data_0.parquet",
+        "row_groups": 18446,
+        "rows": 1850407877
+      },
+      {
+        "bytes": 10247266511,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-13/data_0.parquet",
+        "row_groups": 20158,
+        "rows": 2021306651
+      },
+      {
+        "bytes": 9565231362,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-14/data_0.parquet",
+        "row_groups": 18735,
+        "rows": 1877920781
+      },
+      {
+        "bytes": 9339015285,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-15/data_0.parquet",
+        "row_groups": 18296,
+        "rows": 1834961834
+      },
+      {
+        "bytes": 9308587344,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-16/data_0.parquet",
+        "row_groups": 17924,
+        "rows": 1796346923
+      },
+      {
+        "bytes": 8792080959,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-17/data_0.parquet",
+        "row_groups": 16731,
+        "rows": 1676824479
+      },
+      {
+        "bytes": 7988477977,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-18/data_0.parquet",
+        "row_groups": 14561,
+        "rows": 1459132287
+      },
+      {
+        "bytes": 8213324914,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-19/data_0.parquet",
+        "row_groups": 14916,
+        "rows": 1494381667
+      },
+      {
+        "bytes": 8467225772,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-20/data_0.parquet",
+        "row_groups": 15608,
+        "rows": 1564284761
+      },
+      {
+        "bytes": 7423221457,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-21/data_0.parquet",
+        "row_groups": 13703,
+        "rows": 1373246261
+      },
+      {
+        "bytes": 5383743282,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-22/data_0.parquet",
+        "row_groups": 9571,
+        "rows": 958762729
+      },
+      {
+        "bytes": 7381168874,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-23/data_0.parquet",
+        "row_groups": 12857,
+        "rows": 1288982381
+      },
+      {
+        "bytes": 10314934007,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-24/data_0.parquet",
+        "row_groups": 19401,
+        "rows": 1944951321
+      },
+      {
+        "bytes": 3197282318,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-25/data_0.parquet",
+        "row_groups": 5999,
+        "rows": 600993575
+      },
+      {
+        "bytes": 9639218759,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-26/data_0.parquet",
+        "row_groups": 17647,
+        "rows": 1768444331
+      },
+      {
+        "bytes": 10047568009,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-27/data_0.parquet",
+        "row_groups": 18451,
+        "rows": 1848973416
+      },
+      {
+        "bytes": 10886048167,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-28/data_0.parquet",
+        "row_groups": 19669,
+        "rows": 1971213765
+      },
+      {
+        "bytes": 10262655932,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-29/data_0.parquet",
+        "row_groups": 18525,
+        "rows": 1855941712
+      },
+      {
+        "bytes": 10608471680,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-30/data_0.parquet",
+        "row_groups": 19133,
+        "rows": 1917314582
+      },
+      {
+        "bytes": 9714123032,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-05-31/data_0.parquet",
+        "row_groups": 17829,
+        "rows": 1786852190
+      },
+      {
+        "bytes": 10291328034,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-01/data_0.parquet",
+        "row_groups": 18699,
+        "rows": 1874164290
+      },
+      {
+        "bytes": 11273216448,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-02/data_0.parquet",
+        "row_groups": 20524,
+        "rows": 2056955257
+      },
+      {
+        "bytes": 11696362356,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-03/data_0.parquet",
+        "row_groups": 21110,
+        "rows": 2115944878
+      },
+      {
+        "bytes": 12958208470,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-04/data_0.parquet",
+        "row_groups": 23472,
+        "rows": 2353484326
+      },
+      {
+        "bytes": 3847335533,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-05/data_0.parquet",
+        "row_groups": 6722,
+        "rows": 673709213
+      },
+      {
+        "bytes": 510963243,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-06/data_0.parquet",
+        "row_groups": 934,
+        "rows": 93595651
+      },
+      {
+        "bytes": 11913344509,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-07/data_0.parquet",
+        "row_groups": 21530,
+        "rows": 2157988208
+      },
+      {
+        "bytes": 12385874886,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-08/data_0.parquet",
+        "row_groups": 22187,
+        "rows": 2223894515
+      },
+      {
+        "bytes": 14146976641,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-09/data_0.parquet",
+        "row_groups": 24631,
+        "rows": 2470157564
+      },
+      {
+        "bytes": 10822115238,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-10/data_0.parquet",
+        "row_groups": 18659,
+        "rows": 1869773431
+      },
+      {
+        "bytes": 1507800173,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-11/data_0.parquet",
+        "row_groups": 2521,
+        "rows": 252726941
+      },
+      {
+        "bytes": 6090744543,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-18/data_0.parquet",
+        "row_groups": 10977,
+        "rows": 1100859980
+      },
+      {
+        "bytes": 5821697886,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-19/data_0.parquet",
+        "row_groups": 10514,
+        "rows": 1053983894
+      },
+      {
+        "bytes": 6134805583,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-20/data_0.parquet",
+        "row_groups": 11506,
+        "rows": 1153415100
+      },
+      {
+        "bytes": 6355517589,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-21/data_0.parquet",
+        "row_groups": 11857,
+        "rows": 1188615361
+      },
+      {
+        "bytes": 6133270856,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-22/data_0.parquet",
+        "row_groups": 11459,
+        "rows": 1148827002
+      },
+      {
+        "bytes": 3168635401,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-23/data_0.parquet",
+        "row_groups": 5862,
+        "rows": 587784516
+      },
+      {
+        "bytes": 4900699457,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-24/data_0.parquet",
+        "row_groups": 9150,
+        "rows": 917021458
+      },
+      {
+        "bytes": 5273883800,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-25/data_0.parquet",
+        "row_groups": 9866,
+        "rows": 988864207
+      },
+      {
+        "bytes": 5180694379,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-26/data_0.parquet",
+        "row_groups": 9235,
+        "rows": 924849594
+      },
+      {
+        "bytes": 5285322897,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-27/data_0.parquet",
+        "row_groups": 9407,
+        "rows": 942786929
+      },
+      {
+        "bytes": 4876374408,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-28/data_0.parquet",
+        "row_groups": 8770,
+        "rows": 878462404
+      },
+      {
+        "bytes": 6983228296,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-29/data_0.parquet",
+        "row_groups": 12782,
+        "rows": 1280588815
+      },
+      {
+        "bytes": 12435697738,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-06-30/data_0.parquet",
+        "row_groups": 22728,
+        "rows": 2277938593
+      },
+      {
+        "bytes": 11246956939,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-01/data_0.parquet",
+        "row_groups": 20279,
+        "rows": 2032658038
+      },
+      {
+        "bytes": 12085717408,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-02/data_0.parquet",
+        "row_groups": 22011,
+        "rows": 2207339104
+      },
+      {
+        "bytes": 11948715062,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-03/data_0.parquet",
+        "row_groups": 21861,
+        "rows": 2192224541
+      },
+      {
+        "bytes": 12060307068,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-04/data_0.parquet",
+        "row_groups": 22542,
+        "rows": 2260347853
+      },
+      {
+        "bytes": 11776036265,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-05/data_0.parquet",
+        "row_groups": 21663,
+        "rows": 2172456224
+      },
+      {
+        "bytes": 11305843894,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-06/data_0.parquet",
+        "row_groups": 20506,
+        "rows": 2056323211
+      },
+      {
+        "bytes": 11520448057,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-07/data_0.parquet",
+        "row_groups": 20910,
+        "rows": 2096855526
+      },
+      {
+        "bytes": 9960014270,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-08/data_0.parquet",
+        "row_groups": 17949,
+        "rows": 1799236971
+      },
+      {
+        "bytes": 6954345430,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-09/data_0.parquet",
+        "row_groups": 12342,
+        "rows": 1237108721
+      },
+      {
+        "bytes": 6228383772,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-10/data_0.parquet",
+        "row_groups": 11265,
+        "rows": 1129469388
+      },
+      {
+        "bytes": 7096562985,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-11/data_0.parquet",
+        "row_groups": 13483,
+        "rows": 1351345959
+      },
+      {
+        "bytes": 6450777512,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-12/data_0.parquet",
+        "row_groups": 12067,
+        "rows": 1209752150
+      },
+      {
+        "bytes": 5425606717,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-13/data_0.parquet",
+        "row_groups": 9708,
+        "rows": 973004442
+      },
+      {
+        "bytes": 6271939862,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-14/data_0.parquet",
+        "row_groups": 11205,
+        "rows": 1123363119
+      },
+      {
+        "bytes": 8049656942,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-15/data_0.parquet",
+        "row_groups": 14467,
+        "rows": 1449982825
+      },
+      {
+        "bytes": 11068603848,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-16/data_0.parquet",
+        "row_groups": 20026,
+        "rows": 2007803388
+      },
+      {
+        "bytes": 12184421480,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-17/data_0.parquet",
+        "row_groups": 22222,
+        "rows": 2228508173
+      },
+      {
+        "bytes": 11152152421,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-18/data_0.parquet",
+        "row_groups": 20164,
+        "rows": 2021936304
+      },
+      {
+        "bytes": 9993964636,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-19/data_0.parquet",
+        "row_groups": 18215,
+        "rows": 1825659650
+      },
+      {
+        "bytes": 10478116672,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-20/data_0.parquet",
+        "row_groups": 19027,
+        "rows": 1907274100
+      },
+      {
+        "bytes": 10791404915,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-21/data_0.parquet",
+        "row_groups": 19435,
+        "rows": 1948068943
+      },
+      {
+        "bytes": 11623330519,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-22/data_0.parquet",
+        "row_groups": 21008,
+        "rows": 2106196691
+      },
+      {
+        "bytes": 11726099016,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-23/data_0.parquet",
+        "row_groups": 21127,
+        "rows": 2118495883
+      },
+      {
+        "bytes": 10081099554,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-24/data_0.parquet",
+        "row_groups": 18364,
+        "rows": 1841002836
+      },
+      {
+        "bytes": 9842144643,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-25/data_0.parquet",
+        "row_groups": 18312,
+        "rows": 1835538420
+      },
+      {
+        "bytes": 9262493768,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-26/data_0.parquet",
+        "row_groups": 17291,
+        "rows": 1732945481
+      },
+      {
+        "bytes": 9876556905,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-27/data_0.parquet",
+        "row_groups": 18352,
+        "rows": 1839414537
+      },
+      {
+        "bytes": 9870688831,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-28/data_0.parquet",
+        "row_groups": 17813,
+        "rows": 1785446056
+      },
+      {
+        "bytes": 11228704908,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-29/data_0.parquet",
+        "row_groups": 19920,
+        "rows": 1997269460
+      },
+      {
+        "bytes": 10711930337,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-30/data_0.parquet",
+        "row_groups": 19360,
+        "rows": 1940917412
+      },
+      {
+        "bytes": 10397254037,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-07-31/data_0.parquet",
+        "row_groups": 18743,
+        "rows": 1878660062
+      },
+      {
+        "bytes": 10938850001,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-08-01/data_0.parquet",
+        "row_groups": 20056,
+        "rows": 2010773749
+      },
+      {
+        "bytes": 11048835636,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-08-02/data_0.parquet",
+        "row_groups": 20274,
+        "rows": 2032717582
+      },
+      {
+        "bytes": 10474003680,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-08-03/data_0.parquet",
+        "row_groups": 19085,
+        "rows": 1913086428
+      },
+      {
+        "bytes": 11588014668,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-08-04/data_0.parquet",
+        "row_groups": 20703,
+        "rows": 2075698262
+      },
+      {
+        "bytes": 12055730257,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-08-05/data_0.parquet",
+        "row_groups": 21095,
+        "rows": 2114969140
+      },
+      {
+        "bytes": 12384620551,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-08-06/data_0.parquet",
+        "row_groups": 21839,
+        "rows": 2189774774
+      },
+      {
+        "bytes": 11586705564,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-08-07/data_0.parquet",
+        "row_groups": 20735,
+        "rows": 2079029280
+      },
+      {
+        "bytes": 11725744385,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-08-08/data_0.parquet",
+        "row_groups": 21410,
+        "rows": 2146977575
+      },
+      {
+        "bytes": 11421995016,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-08-09/data_0.parquet",
+        "row_groups": 21038,
+        "rows": 2109553984
+      },
+      {
+        "bytes": 331021278,
+        "invalid_or_missing_key": 0,
+        "path": "orderbook/date=2026-08-10/data_0.parquet",
+        "row_groups": 590,
+        "rows": 59128853
+      }
+    ],
+    "data_complete": true,
+    "files_confirmed": 164,
+    "files_expected": 164,
+    "rows": 217647146849
+  },
+  "elapsed_seconds": 320816.54495191574,
+  "selection": {
+    "activity_edges": [
+      523.0,
+      900.0,
+      1691.0
+    ],
+    "budget_windows": 33243262,
+    "cardinality_gate": true,
+    "distribution": [
+      [
+        "v1",
+        1,
+        1214538,
+        102919,
+        51461
+      ],
+      [
+        "v2",
+        0,
+        7090109,
+        366566,
+        183473
+      ],
+      [
+        "v1",
+        2,
+        1193442,
+        109854,
+        54927
+      ],
+      [
+        "v2",
+        2,
+        7115682,
+        358916,
+        179925
+      ],
+      [
+        "v1",
+        0,
+        1224908,
+        101567,
+        50785
+      ],
+      [
+        "v2",
+        1,
+        7096902,
+        363157,
+        181964
+      ],
+      [
+        "v2",
+        3,
+        7186078,
+        515374,
+        257835
+      ],
+      [
+        "v1",
+        3,
+        1121603,
+        179562,
+        89781
+      ]
+    ],
+    "eligible_train": 33243262,
+    "epoch_definition": "one pass over frozen selection",
+    "excluded_budget": 0,
+    "minimum_windows": 2656195,
+    "seed": 2026,
+    "selected": 33243262,
+    "selection_sha256": "441c44a743dd87320580ea4cfee8cf7b4242ad02f7e74bb289d8290b18faba8a"
+  },
+  "test": {
+    "calibration": 0.2769572138786316,
+    "episodes": "./runs/mvp/full_evaluation/test/episodes.parquet",
+    "lora_mae": 0.011569387529649327,
+    "lora_rmse": 0.042385251753315506,
+    "macro_mae_lora": 0.02170515799656259,
+    "macro_mae_moment": 0.03132412081246997,
+    "macro_mae_persistence": 0.017445142888898403,
+    "moment_mae": 0.018358098827189105,
+    "moment_rmse": 0.05843635779742267,
+    "persistence_mae": 0.008780946042952618,
+    "persistence_rmse": 0.043378296156759276,
+    "seconds": 3513.2959508749955,
+    "windows": 8854254
+  },
+  "training": {
+    "benchmark": false,
+    "complete": true,
+    "current_attempt_seconds": 22735.94810891,
+    "elapsed_seconds": 22735.94810822,
+    "epoch_definition": "one pass over frozen selection; not over the eligible census",
+    "gradient_verified": true,
+    "identity": {
+      "code_sha256": "4ef7ec2313829d188905238e74bca359997d956e504571adcecb27683c58fb7e",
+      "effective_batch": 256,
+      "lr": 0.0001,
+      "microbatch": 256,
+      "model_revision": "411e288267f82cce86296dbe4d6c8bc533cc162f",
+      "pack_hashes": {
+        "metadata.parquet": "a9339009790c5dc2b0c1997ea6c1d0b73eac4b99c91404b9a2d781a06799990c",
+        "observed.npy": "3e86b776baa96b70fa99fff8aafed1534779f89f7fc5632c828ced54278506bb",
+        "target.npy": "5fc4cbf2b28b1f9fc6b9d67f15fc2e36b64372c3b3500f33f0340d5041609dbe",
+        "x.npy": "07e88895d02fc8e0459a4dc279949c3587125f5c57a9ccdb9fe24f702b4a21e7"
+      },
+      "pack_sha256": "a9339009790c5dc2b0c1997ea6c1d0b73eac4b99c91404b9a2d781a06799990c",
+      "seed": 2026,
+      "windows": 33243262
+    },
+    "optimizer_step_seconds": 22666.775100676037,
+    "optimizer_steps": 129857,
+    "parameter_changes": {
+      "base_model.model.encoder.block.0.layer.0.SelfAttention.q.lora_A.default.weight": 0.11594275385141373,
+      "base_model.model.encoder.block.0.layer.0.SelfAttention.q.lora_B.default.weight": 0.10343442857265472,
+      "base_model.model.encoder.block.0.layer.0.SelfAttention.v.lora_A.default.weight": 0.1469353437423706,
+      "base_model.model.encoder.block.0.layer.0.SelfAttention.v.lora_B.default.weight": 0.13368993997573853,
+      "base_model.model.encoder.block.1.layer.0.SelfAttention.q.lora_A.default.weight": 0.12096235156059265,
+      "base_model.model.encoder.block.1.layer.0.SelfAttention.q.lora_B.default.weight": 0.10927614569664001,
+      "base_model.model.encoder.block.1.layer.0.SelfAttention.v.lora_A.default.weight": 0.18535199761390686,
+      "base_model.model.encoder.block.1.layer.0.SelfAttention.v.lora_B.default.weight": 0.14271199703216553,
+      "base_model.model.encoder.block.2.layer.0.SelfAttention.q.lora_A.default.weight": 0.16299329698085785,
+      "base_model.model.encoder.block.2.layer.0.SelfAttention.q.lora_B.default.weight": 0.1926783323287964,
+      "base_model.model.encoder.block.2.layer.0.SelfAttention.v.lora_A.default.weight": 0.20001527667045593,
+      "base_model.model.encoder.block.2.layer.0.SelfAttention.v.lora_B.default.weight": 0.19656170904636383,
+      "base_model.model.encoder.block.3.layer.0.SelfAttention.q.lora_A.default.weight": 0.1287563592195511,
+      "base_model.model.encoder.block.3.layer.0.SelfAttention.q.lora_B.default.weight": 0.13055993616580963,
+      "base_model.model.encoder.block.3.layer.0.SelfAttention.v.lora_A.default.weight": 0.17236904799938202,
+      "base_model.model.encoder.block.3.layer.0.SelfAttention.v.lora_B.default.weight": 0.16040000319480896,
+      "base_model.model.encoder.block.4.layer.0.SelfAttention.q.lora_A.default.weight": 0.16370563209056854,
+      "base_model.model.encoder.block.4.layer.0.SelfAttention.q.lora_B.default.weight": 0.11935826390981674,
+      "base_model.model.encoder.block.4.layer.0.SelfAttention.v.lora_A.default.weight": 0.1424892097711563,
+      "base_model.model.encoder.block.4.layer.0.SelfAttention.v.lora_B.default.weight": 0.126320019364357,
+      "base_model.model.encoder.block.5.layer.0.SelfAttention.q.lora_A.default.weight": 0.16925081610679626,
+      "base_model.model.encoder.block.5.layer.0.SelfAttention.q.lora_B.default.weight": 0.12577807903289795,
+      "base_model.model.encoder.block.5.layer.0.SelfAttention.v.lora_A.default.weight": 0.17736417055130005,
+      "base_model.model.encoder.block.5.layer.0.SelfAttention.v.lora_B.default.weight": 0.1543750762939453,
+      "base_model.model.encoder.block.6.layer.0.SelfAttention.q.lora_A.default.weight": 0.1586749255657196,
+      "base_model.model.encoder.block.6.layer.0.SelfAttention.q.lora_B.default.weight": 0.1168527826666832,
+      "base_model.model.encoder.block.6.layer.0.SelfAttention.v.lora_A.default.weight": 0.1461118757724762,
+      "base_model.model.encoder.block.6.layer.0.SelfAttention.v.lora_B.default.weight": 0.1365220546722412,
+      "base_model.model.encoder.block.7.layer.0.SelfAttention.q.lora_A.default.weight": 0.13726697862148285,
+      "base_model.model.encoder.block.7.layer.0.SelfAttention.q.lora_B.default.weight": 0.13037510216236115,
+      "base_model.model.encoder.block.7.layer.0.SelfAttention.v.lora_A.default.weight": 0.14295031130313873,
+      "base_model.model.encoder.block.7.layer.0.SelfAttention.v.lora_B.default.weight": 0.13208429515361786,
+      "base_model.model.head.modules_to_save.default.linear.bias": 0.02002204768359661,
+      "base_model.model.head.modules_to_save.default.linear.weight": 0.20791968703269958
+    },
+    "trainable_parameters": 118792,
+    "trained_windows": 33243262,
+    "vram_peak": 1154776576,
+    "windows_per_second": 1466.6692418822633
+  },
+  "validation": {
+    "calibration": 0.2769572138786316,
+    "episodes": "./runs/mvp/full_evaluation/validation/episodes.parquet",
+    "lora_mae": 0.01115215720317524,
+    "lora_rmse": 0.04302750888164174,
+    "macro_mae_lora": 0.015518507132360207,
+    "macro_mae_moment": 0.022764894843443677,
+    "macro_mae_persistence": 0.012012342780158775,
+    "moment_mae": 0.016390494080545884,
+    "moment_rmse": 0.05647581983292851,
+    "persistence_mae": 0.0082998352024801,
+    "persistence_rmse": 0.046594138363792025,
+    "seconds": 3688.1009825850015,
+    "windows": 9044944
+  }
+}
